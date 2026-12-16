@@ -60,9 +60,8 @@ if(reduce){hero.querySelectorAll('[data-sc-cue]').forEach(n=>n.removeAttribute('
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2
 const pinP=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))}
-function stopFrac(i){
-  const over=Math.max(1,track.scrollWidth-innerWidth),r0=stops[0].getBoundingClientRect().right
-  return clamp((r0-stops[i].getBoundingClientRect().right)/over)}
+/* each desktop stop is a full-width page, so stop i sits alone on screen at i/(N-1) of the travel */
+function stopFrac(i){return clamp(i/(N-1))}
 function goStop(i){
   if(i<0)return
   if(reduce){stops[i].scrollIntoView({behavior:'auto',block:'center'});return}
@@ -181,5 +180,31 @@ addEventListener('touchend',e=>{
 },{passive:true})
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);track.addEventListener('scroll',req,{passive:true})
+/* desktop: drag the stops with the mouse; the release lands on the next or previous stop */
+let drag=null,swallow=0
+stopsSec.addEventListener('pointerdown',e=>{
+  if(reduce||swipe||e.pointerType!=='mouse'||e.button!==0)return
+  drag={x:e.clientX,last:e.clientX,lt:e.timeStamp,v:0,moved:false}})
+addEventListener('pointermove',e=>{
+  if(!drag)return
+  if(!drag.moved){if(Math.abs(e.clientX-drag.x)<6)return;drag.moved=true;document.documentElement.classList.add('dragging')}
+  const dx=e.clientX-drag.last,dt=Math.max(1,e.timeStamp-drag.lt)
+  drag.v=.8*drag.v+.2*dx/dt;drag.last=e.clientX;drag.lt=e.timeStamp
+  const H=stopsSec.offsetHeight-innerHeight,over=Math.max(1,track.scrollWidth-innerWidth)
+  scrollTo({top:scrollY-dx*H/over,behavior:'instant'})})
+function endDrag(){
+  if(!drag)return
+  const d=drag;drag=null
+  document.documentElement.classList.remove('dragging')
+  if(!d.moved)return
+  swallow=performance.now()
+  const pos=pinP(stopsSec)*(N-1)
+  let t=Math.round(pos)
+  if(d.v<-.3)t=Math.floor(pos+.01)+1      /* a quick drag to the left goes on */
+  else if(d.v>.3)t=Math.ceil(pos-.01)-1   /* a quick drag to the right goes back */
+  goStop(clamp(t,0,N-1))}
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag)
+/* a drag must not also count as a click on a link or card */
+addEventListener('click',e=>{if(performance.now()-swallow<400){e.preventDefault();e.stopPropagation()}},true)
 window.addEventListener('load',req);req()
 })()

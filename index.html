@@ -90,8 +90,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 /* ------------------------------------------------------------- the stops (peak) */
 .stops__stage{display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-bottom:var(--rail-h)}
 .stops__head{position:absolute;top:clamp(76px,12vh,120px);inset-inline-start:var(--sc-gutter);margin:0;font-size:var(--sc-t-sm);font-weight:600;letter-spacing:.02em;color:var(--sc-ink-soft)}
-.track{display:flex;gap:clamp(20px,4vw,72px);padding-inline:var(--sc-gutter) 30vw;width:max-content;will-change:transform}
-.stop{flex:none;width:min(84vw,1180px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);grid-template-rows:auto 1fr;gap:var(--sc-5) clamp(24px,4vw,64px);align-items:start}
+.track{display:flex;gap:0;padding-inline:0;width:max-content;will-change:transform}
+.stop{flex:none;width:100vw;box-sizing:border-box;padding-inline:max(var(--sc-gutter),calc((100vw - 1180px) / 2));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);grid-template-rows:auto 1fr;gap:var(--sc-5) clamp(24px,4vw,64px);align-items:start}
+@media(hover:hover) and (pointer:fine){.stops:not(.swipe) .stops__stage{cursor:grab}}
+.dragging,.dragging *{user-select:none;cursor:grabbing!important}
 .stop__id{display:flex;align-items:center;gap:var(--sc-4)}
 .stop__logo{width:clamp(64px,7vw,96px);aspect-ratio:1;flex:none;background:#fff;border-radius:22%;display:grid;place-items:center;box-shadow:0 14px 30px -14px rgb(15 23 32/.35),0 0 0 1px var(--sc-hairline)}
 .stop__logo img{width:72%;height:72%;object-fit:contain}
@@ -242,7 +244,7 @@ button.station{padding:0;cursor:pointer;border:0}
 <script src="sky.js?v=26"></script>
 <script src="brand.js?v=26"></script>
 <script src="data.js?v=26"></script>
-<script src="main.js?v=27"></script>
+<script src="main.js?v=28"></script>
 <script src="scrollcraft.js?v=26"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
