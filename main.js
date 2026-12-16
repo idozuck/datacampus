@@ -74,12 +74,13 @@ function toggle(id){
 renderPicks();renderTopics();renderTable()
 
 /* ---------- details dialog ---------- */
+const DISCLAIMER='הנתונים נכונים ל־16 בדצמבר 2026. האוניברסיטאות רשאיות לשנות את תוכניות הלימודים, היקף הנקודות ותנאי הקבלה בכל עת, ובכל מקרה של סתירה, מה שכתוב באתר האוניברסיטה הוא הקובע.'
 const dlg=$('#dlg');window.dlg=dlg
 const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 19 5 5m0 13V5h13"/></svg>'
 function openDetails(id){const u=byId[id],b=BRAND[id]
   $('#dlgLogo').src=b.logo;$('#dlgTitle').textContent=u.name+' · '+u.city
   const body=$('#dlgBody');body.style.setProperty('--c',b.draw)
-  body.innerHTML='<h2>'+u.subject+'</h2><p>'+u.desc+'</p><h4>מה לומדים</h4><ul>'+u.list.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>לפני ההרשמה</h4><p>'+u.note+'</p><h4>מסמכים וקישורים</h4>'+u.links.map(([t,h])=>'<a class="dlg__link" href="'+h+'" target="_blank" rel="noopener">'+t+arrow+'</a>').join('')
+  body.innerHTML='<h2>'+u.subject+'</h2><p>'+u.desc+'</p><h4>מה לומדים</h4><ul>'+u.list.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>לפני ההרשמה</h4><p>'+u.note+'</p><h4>מסמכים וקישורים</h4>'+u.links.map(([t,h])=>'<a class="dlg__link" href="'+h+'" target="_blank" rel="noopener">'+t+arrow+'</a>').join('')+'<p class="dlg__note">'+DISCLAIMER+'</p>'
   dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
 

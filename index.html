@@ -7,7 +7,7 @@
 <meta name="description" content="חמש תוכניות לתואר בהנדסה ובמדעי הנתונים בישראל, מהטכניון ועד בן־גוריון, כולל מסלולי עתודה והשוואה ביניהן.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F1720'/><path d='M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3' fill='none' stroke='%23ECEEF0' stroke-width='2'/></svg>">
 <link rel="preload" href="rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="scrollcraft.css?v=3">
+<link rel="stylesheet" href="scrollcraft.css?v=4">
 <style>
 @font-face{font-family:Rubik;src:url(rubik-hebrew.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(rubik-latin.woff2) format("woff2");font-weight:300 900}
@@ -136,6 +136,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .empty{padding:var(--sc-7);text-align:center;color:var(--sc-ink-soft);border:1px dashed var(--sc-hairline-strong);border-radius:16px}
 .foot{margin-top:clamp(64px,10vh,120px);padding-top:var(--sc-5);border-top:1px solid var(--sc-hairline);display:flex;flex-wrap:wrap;gap:var(--sc-4) var(--sc-7);font-size:.82rem;color:var(--sc-ink-soft);line-height:1.6}
 .foot p{margin:0;max-width:60ch}
+.foot strong{color:var(--sc-ink);font-weight:500}
+.disclaimer{display:flex;gap:10px;align-items:flex-start;margin:var(--sc-6) 0 0;padding:14px 16px;border-radius:14px;background:var(--sc-canvas);box-shadow:0 0 0 1px var(--sc-hairline-strong);font-size:.9rem;line-height:1.6;color:var(--sc-ink);max-width:80ch}
+.disclaimer svg{flex:none;margin-top:2px;color:var(--sc-accent)}
+.dlg__note{margin-top:var(--sc-6);font-size:.84rem;color:var(--sc-ink-soft);border-top:1px solid var(--sc-hairline);padding-top:var(--sc-4)}
 
 /* ------------------------------------------------------------- details dialog */
 dialog{border:0;padding:0;border-radius:22px;width:min(720px,94vw);max-height:88svh;background:var(--sc-surface);color:var(--sc-ink);box-shadow:0 30px 80px -20px rgb(15 23 32/.45)}
@@ -243,8 +247,9 @@ dialog[open]{animation:dlg .26s var(--ease)}
       <div class="picks" id="picks" role="group" aria-label="בחירת מוסדות להשוואה"></div>
       <div class="topics" id="topics" role="tablist" aria-label="נושא ההשוואה"></div>
       <div id="table" aria-live="polite"></div>
+      <p class="disclaimer" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>הנתונים נכונים ל־16 בדצמבר 2026. האוניברסיטאות רשאיות לשנות את תוכניות הלימודים, היקף הנקודות ותנאי הקבלה בכל עת, ובכל מקרה של סתירה, מה שכתוב באתר האוניברסיטה הוא הקובע.</span></p>
       <footer class="foot">
-        <p>DataCampus הוא מדריך עצמאי. המידע מבוסס על דפי האוניברסיטאות, תוכניות הלימודים ועדכוני העתודה, וכדאי לאמת אותו מול השנתון של שנת הכניסה. הסמלים שייכים למוסדות ומוצגים לצורך זיהוי בלבד. המדריך אינו מייצג את המוסדות או את צה״ל.</p>
+        <p><strong>הנתונים נכונים ל־16 בדצמבר 2026. האוניברסיטאות רשאיות לשנות את תוכניות הלימודים, היקף הנקודות ותנאי הקבלה בכל עת, ובכל מקרה של סתירה, מה שכתוב באתר האוניברסיטה הוא הקובע.</strong> DataCampus הוא מדריך עצמאי. המידע מבוסס על דפי האוניברסיטאות, תוכניות הלימודים ועדכוני העתודה, וכדאי לאמת אותו מול השנתון של שנת הכניסה. הסמלים שייכים למוסדות ומוצגים לצורך זיהוי בלבד. המדריך אינו מייצג את המוסדות או את צה״ל.</p>
         <p>מסלולי העתודה מנוהלים על ידי <a href="https://atuda.org.il/" target="_blank" rel="noopener">מנט״א</a>. קווי הרקיע צוירו לפי תצלומים מוויקישיתוף.</p>
       </footer>
     </div>
@@ -263,11 +268,11 @@ dialog[open]{animation:dlg .26s var(--ease)}
   <div class="dlg__body" id="dlgBody"></div>
 </dialog>
 
-<script src="sky.js?v=3"></script>
-<script src="brand.js?v=3"></script>
-<script src="data.js?v=3"></script>
-<script src="main.js?v=3"></script>
-<script src="scrollcraft.js?v=3"></script>
+<script src="sky.js?v=4"></script>
+<script src="brand.js?v=4"></script>
+<script src="data.js?v=4"></script>
+<script src="main.js?v=4"></script>
+<script src="scrollcraft.js?v=4"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
 </html>
