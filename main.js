@@ -106,6 +106,9 @@ if(reduce){hero.querySelectorAll('[data-sc-cue]').forEach(n=>n.removeAttribute('
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2
 const pinP=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))}
+function stopFrac(i){
+  const over=Math.max(1,track.scrollWidth-innerWidth),r0=stops[0].getBoundingClientRect().right
+  return clamp((r0-stops[i].getBoundingClientRect().right)/over)}
 function goStop(i){
   if(i<0)return
   if(reduce){stops[i].scrollIntoView({behavior:'auto',block:'center'});return}
@@ -116,7 +119,7 @@ function goStop(i){
     track.scrollTo({left:track.scrollLeft+stops[i].getBoundingClientRect().right-(tr.right-pad),behavior:near?'smooth':'instant'})
     if(!near)scrollTo({top:scrollY+dy,behavior:'smooth'});return}
   const r=stopsSec.getBoundingClientRect(),top=scrollY+r.top
-  scrollTo({top:top+(i/(N-1))*(r.height-innerHeight),behavior:'smooth'})}
+  scrollTo({top:top+stopFrac(i)*(r.height-innerHeight),behavior:'smooth'})}
 
 let ticking=false
 function frame(){
@@ -179,6 +182,37 @@ function frame(){
   railSegs.forEach((g,i)=>{g.classList.toggle('inked',drawn[i]>.85);g.classList.toggle('here',Math.round(pos)===i)})
   dot.style.transform='translate3d('+(vw-(100+200*pos)/1000*vw).toFixed(1)+'px,0,0)'
 }
+/* ---------- snap points: one scroll gesture moves one beat ---------- */
+function mark(sec,top,key){let el=sec.querySelector(':scope>.snap-mark[data-k="'+key+'"]')
+  if(!el){el=document.createElement('span');el.className='snap-mark';el.dataset.k=key;el.setAttribute('aria-hidden','true');sec.appendChild(el)}
+  el.style.top=Math.round(top)+'px'}
+function placeMarks(){
+  if(reduce)return
+  const vh=innerHeight
+  mark(hero,0,'a');mark(hero,Math.max(0,hero.offsetHeight-vh),'b')
+  if(swipe)mark(stopsSec,0,'s0')
+  else for(let i=0;i<N;i++)mark(stopsSec,stopFrac(i)*Math.max(0,stopsSec.offsetHeight-vh),'s'+i)
+  document.documentElement.classList.add('snap')}
+addEventListener('load',placeMarks);addEventListener('resize',placeMarks);setTimeout(placeMarks,60)
+/* wheel and trackpad: any movement is one step; the rest of that gesture (trackpad momentum) is absorbed */
+const snapYs=()=>{const ys=[...document.querySelectorAll('.snap-mark')].map(m=>m.getBoundingClientRect().top+scrollY)
+  ys.push($('.ways').getBoundingClientRect().top+scrollY,$('#compare').getBoundingClientRect().top+scrollY)
+  return [...new Set(ys.map(Math.round))].sort((a,b)=>a-b)}
+let wheelLock=false,quiet=0,target=null
+function release(){clearTimeout(quiet);quiet=setTimeout(()=>{if(target===null||Math.abs(scrollY-target)<3){wheelLock=false;target=null}else release()},170)}
+addEventListener('wheel',e=>{
+  if(reduce||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||dlg.open)return
+  const ys=snapYs(),cmp=ys[ys.length-1],y=scrollY,down=e.deltaY>0
+  if(y>cmp+3||(down&&y>=cmp-3))return            /* inside the comparison: free reading */
+  e.preventDefault()
+  if(wheelLock){release();return}
+  if(Math.abs(e.deltaY)<2)return
+  const next=down?ys.find(v=>v>y+3):[...ys].reverse().find(v=>v<y-3)
+  if(next===undefined)return
+  wheelLock=true;target=next
+  scrollTo({top:next,behavior:'smooth'})
+  release();setTimeout(()=>{wheelLock=false;target=null},1600)
+},{passive:false})
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);track.addEventListener('scroll',req,{passive:true})
 window.addEventListener('load',req);req()
