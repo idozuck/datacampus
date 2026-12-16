@@ -7,7 +7,7 @@
 <meta name="description" content="חמש תוכניות לתואר בהנדסה ובמדעי הנתונים בישראל, מהטכניון ועד בן־גוריון, כולם במסלול העתודה האקדמית, והשוואה ביניהן.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F1720'/><path d='M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3' fill='none' stroke='%23ECEEF0' stroke-width='2'/></svg>">
 <link rel="preload" href="rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="scrollcraft.css?v=11">
+<link rel="stylesheet" href="scrollcraft.css?v=12">
 <style>
 @font-face{font-family:Rubik;src:url(rubik-hebrew.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(rubik-latin.woff2) format("woff2");font-weight:300 900}
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .hero__copy h1{font-size:clamp(3rem,1.2rem + 6.2vw,7.4rem);line-height:.98;margin:0;text-wrap:balance}
 .hero__copy h1 em{font-style:normal;color:var(--sc-accent)}
 .hero__copy p{margin:var(--sc-5) 0 0;max-width:34ch;font-size:var(--sc-t-lg);line-height:1.5;color:var(--sc-ink-soft)}
-.hero__beat{position:absolute;inset-inline-end:var(--sc-gutter);bottom:calc(var(--rail-h) + 9vh);margin:0;max-width:16ch;font-size:var(--sc-t-2xl);font-weight:700;letter-spacing:-.03em;line-height:1.05;text-align:left;z-index:2}
+.hero__tag{position:absolute;inset-inline-start:var(--sc-gutter);bottom:clamp(14px,3.2vh,36px);margin:0;z-index:4;font-size:clamp(1.05rem,.8rem + .9vw,1.6rem);font-weight:700;letter-spacing:-.02em;color:var(--sc-ink)}
 .hz-mid{position:absolute;inset:0;z-index:3;pointer-events:none}
 .hseg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter,opacity}
 .hseg svg{display:block;width:100%;height:auto;overflow:visible}
@@ -212,7 +212,6 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
   .bar .manta span{display:none}
   .bar .mark{font-size:.95rem}
   .hero__copy{top:92px;max-width:92vw}
-  .hero__beat{inset-inline:var(--sc-gutter);bottom:calc(var(--rail-h) + 14vh);font-size:1.9rem;text-align:right}
   .hero__copy h1{font-size:clamp(2.6rem,12vw,3.6rem)}
   .hero__copy p{font-size:1rem;max-width:30ch}
   .station{width:38px}
@@ -239,7 +238,6 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
   .stops__head{position:static;margin:0 var(--sc-gutter) 32px}
   .stop__draw{--d:1}
   .hero__stage{position:relative;height:100svh}
-  .hero__beat{display:none}
 }
 </style>
 </head>
@@ -257,14 +255,14 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
 <main id="top">
 
   <!-- 1 · WONDER: pinned, layered horizon that docks into the route rail -->
-  <section class="hero" data-sc-act="pin" data-sc-span="2.1">
+  <section class="hero" data-sc-act="pin" data-sc-span="1.2">
     <div data-sc-stage class="hero__stage">
       <svg class="hz-far" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1000 58Q965 26 905 36T790 52Q720 70 650 66T530 60Q480 40 430 50T330 66Q260 76 190 70T70 72Q35 70 0 76V100H1000Z"/></svg>
       <div class="hero__copy" data-sc-cue="0 0.5 0">
         <h1>לימודי נתונים,<br><em>מהכרמל</em> עד הנגב</h1>
         <p>חמש תוכניות עתודה לתואר בהנדסה ובמדעי הנתונים, מהטכניון ועד בן־גוריון.</p>
       </div>
-      <p class="hero__beat" data-sc-cue="0.55">חמישה מוסדות. מהטכניון בצפון עד בן־גוריון בדרום.</p>
+      <p class="hero__tag" data-sc-cue="0 0.45 0">חמישה מוסדות, עתודה אחת.</p>
       <div class="hz-mid" id="heroHorizon" aria-hidden="true"></div>
       <div class="hz-fore" id="stations" aria-hidden="true"></div>
     </div>
@@ -316,11 +314,11 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
   <div class="dlg__body" id="dlgBody"></div>
 </dialog>
 
-<script src="sky.js?v=11"></script>
-<script src="brand.js?v=11"></script>
-<script src="data.js?v=11"></script>
-<script src="main.js?v=11"></script>
-<script src="scrollcraft.js?v=11"></script>
+<script src="sky.js?v=12"></script>
+<script src="brand.js?v=12"></script>
+<script src="data.js?v=12"></script>
+<script src="main.js?v=12"></script>
+<script src="scrollcraft.js?v=12"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
 </html>

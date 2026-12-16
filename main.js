@@ -189,7 +189,7 @@ function mark(sec,top,key){let el=sec.querySelector(':scope>.snap-mark[data-k="'
 function placeMarks(){
   if(reduce)return
   const vh=innerHeight
-  mark(hero,0,'a');mark(hero,Math.max(0,hero.offsetHeight-vh),'b')
+  mark(hero,0,'a')
   if(swipe)mark(stopsSec,0,'s0')
   else for(let i=0;i<N;i++)mark(stopsSec,stopFrac(i)*Math.max(0,stopsSec.offsetHeight-vh),'s'+i)
   document.documentElement.classList.add('snap')}
@@ -213,6 +213,20 @@ addEventListener('wheel',e=>{
   scrollTo({top:next,behavior:'smooth'})
   release();setTimeout(()=>{wheelLock=false;target=null},1600)
 },{passive:false})
+/* touch: a short swipe that the browser snapped back still counts as one step in its direction */
+let tY=null,tX=0,tStart=0
+addEventListener('touchstart',e=>{if(e.touches.length===1){tY=e.touches[0].clientY;tX=e.touches[0].clientX;tStart=scrollY}},{passive:true})
+addEventListener('touchend',e=>{
+  if(reduce||tY===null||dlg.open)return
+  const ct=e.changedTouches[0],dy=tY-(ct?ct.clientY:tY),dx=tX-(ct?ct.clientX:tX);tY=null
+  if(Math.abs(dy)<36||Math.abs(dx)>Math.abs(dy))return
+  let last=scrollY,t=setInterval(()=>{if(Math.abs(scrollY-last)>.5){last=scrollY;return}clearInterval(t)
+    if(Math.abs(scrollY-tStart)>3)return              /* the browser already moved a step */
+    const ys=snapYs(),cmp=ys[ys.length-1],y=scrollY,down=dy>0
+    if(y>cmp+3||(down&&y>=cmp-3))return
+    const next=down?ys.find(v=>v>y+3):[...ys].reverse().find(v=>v<y-3)
+    if(next!==undefined)scrollTo({top:next,behavior:'smooth'})},90)
+},{passive:true})
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);track.addEventListener('scroll',req,{passive:true})
 window.addEventListener('load',req);req()

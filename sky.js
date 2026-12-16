@@ -28,10 +28,12 @@ const SKY={
 technion:skySvg(
 '<path d="M2 56V30H16V56" '+F+'/><path d="M1 30H17" stroke-width=".7"/>'+wins(4,32.6,3,7,2.6,1.6,4,3.1)+
 '<path d="M18 56V20.5H32V56" '+F+'/><path d="M17 20.5H33M23 20.5V18H27V20.5" stroke-width=".7"/>'+wins(20,23,3,9,2.6,1.6,4,3.1)+'<path d="M23 56V52.5H27V56" stroke-width=".5"/>'+
-/* the obelisk on its stepped plinth */
-'<path d="M35 56.5V53.6H53V56.5M37 53.6V51.4H51V53.6" '+F+' stroke-width=".8"/>'+
-'<path d="M40.6 51.4L43.1 9H44.9L47.4 51.4Z" '+F+'/><path d="M43.1 9L44 3.2L44.9 9" '+F+' stroke-width=".8"/>'+
-'<path d="M44 11V50M41.4 38H46.6" stroke-width=".35"/><path d="M42.8 29.5A1.2 1.2 0 1 1 45.2 29.5A1.2 1.2 0 1 1 42.8 29.5Z" stroke-width=".45"/>'+
+/* the obelisk: a slender fluted steel column on a white conical base, in a round plaza with bollards */
+'<path d="M33.5 56.5H54.5" stroke-width=".5"/><path d="M35.2 56.5V55.2M38.4 56.5V55.2M49.6 56.5V55.2M52.8 56.5V55.2" stroke-width=".8"/>'+
+'<path d="M41.5 56.5L42.2 50H45.8L46.5 56.5Z" stroke-width=".8"/>'+
+'<path d="M42.45 50C42 38 42.55 22 43.15 6Q44 2.6 44.85 6C45.45 22 46 38 45.55 50Z" '+F+'/>'+
+'<path d="M43.13 50 C42.88 38 43.19 22 43.52 6M43.75 50 C43.68 38 43.77 22 43.86 6M44.31 50 C44.40 38 44.29 22 44.17 6M44.93 50 C45.20 38 44.87 22 44.51 6" stroke-width=".3"/>'+
+'<path d="M42.3 41H45.7M42.6 27H45.4M43 14H45" stroke-width=".25" opacity=".7"/>'+
 tree(56,3)+
 /* Churchill Auditorium */
 '<path d="M60 56V44H124V56" '+F+'/><path d="M59 44H125M60 46H124" stroke-width=".6"/><path d="M61 44Q92 27 123 44Z" '+F+'/>'+vault()+
