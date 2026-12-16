@@ -5,6 +5,8 @@ const $=s=>document.querySelector(s)
 const byId=Object.fromEntries(U.map(u=>[u.id,u]))
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const N=ORDER.length
+const phoneMQ=matchMedia('(max-width: 760px)'),swipe=phoneMQ.matches&&!reduce
+phoneMQ.addEventListener('change',()=>{if(!reduce&&phoneMQ.matches!==swipe)location.reload()})
 
 /* ---------- the horizon drawing: five campus skylines, north on the right ---------- */
 const inner=id=>SKY[id].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(/<title>.*?<\/title>/,'')
@@ -18,16 +20,16 @@ const hsegs=[...document.querySelectorAll('.hseg')]
 $('#railHorizon').innerHTML=horizon()
 
 /* rail hit targets */
-const rail=$('#rail')
+const rail=$('#rail'),barEl=$('.bar')
 rail.insertAdjacentHTML('beforeend',ORDER.map((id,i)=>'<button class="rail__hit" style="right:'+(i*20)+'%" data-i="'+i+'" aria-label="'+byId[id].name+'"><span>'+byId[id].name+'</span></button>').join(''))
 const railSegs=[...rail.querySelectorAll('.seg')]
 
 /* hero stations: the five logos standing over their campuses */
-$('#stations').innerHTML=ORDER.map(id=>'<span class="station"><img src="'+BRAND[id].logo+'" alt=""></span>').join('')
+$('#stations').innerHTML=ORDER.map(id=>'<button class="station" data-go="'+id+'" aria-label="מעבר אל '+byId[id].name+'"><img src="'+BRAND[id].logo+'" alt=""></button>').join('')
 const stations=[...document.querySelectorAll('.station')]
 
 /* ---------- act 2: the two ways ---------- */
-const pill=id=>'<li><img src="'+BRAND[id].logo+'" alt="">'+byId[id].name+'</li>'
+const pill=id=>'<li><button data-go="'+id+'"><img src="'+BRAND[id].logo+'" alt="">'+byId[id].name+'</button></li>'
 $('#wayEng').innerHTML='<h3>עתודה · תואר הנדסי</h3><span class="deg">B.Sc. · 4 שנים</span><p>ארבע שנים לתואר ראשון הנדסי בפקולטה להנדסה או למדעי הנתונים, עם פרויקטים ומעבדות.</p><ul>'+['technion','biu','bgu'].map(pill).join('')+'</ul>'
 $('#wayAtuda').innerHTML='<h3>עתודה · ראשון ושני</h3><span class="deg">B.Sc. + M.Sc. · 4 עד 4.5 שנים</span><p>שלוש שנים לתואר ראשון במדעי הנתונים ואחריהן תואר שני: שנה ללא תזה בחיפה ובאריאל, וכשנה וחצי עם מחקר בתוכנית אלונים בטכניון.</p><ul>'+['technion','haifa','ariel'].map(pill).join('')+'</ul>'
 
@@ -36,11 +38,13 @@ const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5 9-10"/></svg>'
 $('#track').innerHTML=ORDER.map(id=>{const u=byId[id],b=BRAND[id]
   return '<article class="stop" style="--c:'+b.draw+'" aria-label="'+u.name+'">'+
-  '<div class="stop__left"><div class="stop__id"><span class="stop__logo"><img src="'+b.logo+'" alt="סמל '+u.name+'"></span><div><h3>'+u.name+'</h3><span class="stop__city">'+u.city+' · '+u.subject+'</span></div></div>'+
+  '<div class="stop__left"><div class="stop__id"><button class="stop__logo" data-open="'+id+'" aria-label="פרטים מלאים על '+u.name+'"><img src="'+b.logo+'" alt="סמל '+u.name+'"></button><div><h3>'+u.name+'</h3><span class="stop__city">'+u.city+' · '+u.subject+'</span></div></div>'+
   '<dl class="stop__facts"><dt>מסלול</dt><dd>'+u.type+'</dd><dt>תארים</dt><dd><bdi>'+u.degrees+'</bdi></dd><dt>משך</dt><dd>'+u.years+'</dd><dt>היקף</dt><dd>'+u.credits+'</dd></dl>'+
   '<p class="stop__desc">'+u.desc+'</p>'+
   '<div class="stop__acts"><button class="btn" data-open="'+id+'">פרטים מלאים</button><button class="btn add" data-add="'+id+'" aria-pressed="false"></button></div></div>'+
   '<div class="stop__draw" aria-hidden="true">'+SKY[id]+'</div></article>'}).join('')
+$('#track').insertAdjacentHTML('beforebegin','<nav class="pager" aria-label="מעבר בין הקמפוסים">'+ORDER.map(id=>'<button data-go="'+id+'" style="--c:'+BRAND[id].draw+'" aria-label="'+byId[id].name+'"><img src="'+BRAND[id].logo+'" alt=""></button>').join('')+'</nav>')
+const pagerBtns=[...document.querySelectorAll('.pager button')]
 document.querySelectorAll('.stop__draw path,.stop__draw ellipse').forEach(p=>p.setAttribute('pathLength','1'))
 const stops=[...document.querySelectorAll('.stop')],drawn=stops.map(()=>reduce?1:0)
 stops.forEach((s,i)=>s.style.setProperty('--d',drawn[i]))
@@ -64,7 +68,7 @@ function renderTopics(){
 function renderTable(){
   const us=ORDER.filter(id=>sel.includes(id)).map(id=>byId[id])
   if(!us.length){$('#table').innerHTML='<p class="empty">בחרו מוסד אחד לפחות.</p>';return}
-  let h='<div class="table" style="--n:'+us.length+'"><div class="corner"></div>'+us.map(u=>'<div class="th" style="--c:'+BRAND[u.id].draw+'"><img src="'+BRAND[u.id].logo+'" alt="">'+u.name+'</div>').join('')
+  let h='<div class="table" style="--n:'+us.length+'"><div class="corner"></div>'+us.map(u=>'<div class="th" style="--c:'+BRAND[u.id].draw+'"><button data-go="'+u.id+'" title="מעבר אל '+u.name+'"><img src="'+BRAND[u.id].logo+'" alt="">'+u.name+'</button></div>').join('')
   TOPICS[topic][1].forEach(([k,l],r)=>{h+='<div class="rh">'+l+'</div>'+us.map((u,c)=>'<div class="cell-in" style="--c:'+BRAND[u.id].draw+';animation-delay:'+(r*30+c*40)+'ms">'+val(u,k)+'</div>').join('')})
   h+='</div>'
   if(topic===0&&sel.includes('ariel'))h+='<p class="note">* באריאל מוצגים נתוני עדכון העתודה. בגיליון תשפ״ו מופיעות 116 נק״ז לתואר הראשון. שיטות הניקוד שונות בין המוסדות, ולכן מספר הנקודות לבדו אינו מדד לעומס.</p>'
@@ -80,15 +84,16 @@ const DISCLAIMER='הנתונים נכונים ל־16 בדצמבר 2026. האונ
 const dlg=$('#dlg');window.dlg=dlg
 const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 19 5 5m0 13V5h13"/></svg>'
 function openDetails(id){const u=byId[id],b=BRAND[id]
-  $('#dlgLogo').src=b.logo;$('#dlgTitle').textContent=u.name+' · '+u.city
+  $('#dlgLogo').src=b.logo;$('#dlgLogo').dataset.go=id;$('#dlgTitle').textContent=u.name+' · '+u.city
   const body=$('#dlgBody');body.style.setProperty('--c',b.draw)
   body.innerHTML='<h2>'+u.subject+'</h2><p>'+u.desc+'</p><h4>מה לומדים</h4><ul>'+u.list.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>לפני ההרשמה</h4><p>'+u.note+'</p><h4>מסמכים וקישורים</h4>'+u.links.map(([t,h])=>'<a class="dlg__link" href="'+h+'" target="_blank" rel="noopener">'+t+arrow+'</a>').join('')+'<p class="dlg__note">'+DISCLAIMER+'</p>'
   dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-add],[data-pick],[data-topic],.rail__hit');if(!t)return
-  if(t.dataset.open)openDetails(t.dataset.open)
+  const t=e.target.closest('[data-go],[data-open],[data-add],[data-pick],[data-topic],.rail__hit');if(!t)return
+  if(t.dataset.go){if(dlg.open)dlg.close();goStop(ORDER.indexOf(t.dataset.go))}
+  else if(t.dataset.open)openDetails(t.dataset.open)
   else if(t.dataset.add)toggle(t.dataset.add)
   else if(t.dataset.pick)toggle(t.dataset.pick)
   else if(t.dataset.topic){topic=+t.dataset.topic;renderTopics();renderTable()}
@@ -96,12 +101,20 @@ document.addEventListener('click',e=>{
 
 /* ---------- scroll choreography ---------- */
 const hero=$('.hero'),far=$('.hz-far'),stopsSec=$('#stops'),track=$('#track'),dot=$('#railDot')
+if(swipe){stopsSec.removeAttribute('data-sc-act');stopsSec.classList.add('swipe')}
 if(reduce){hero.querySelectorAll('[data-sc-cue]').forEach(n=>n.removeAttribute('data-sc-cue'));hero.removeAttribute('data-sc-act');stopsSec.removeAttribute('data-sc-act');hero.querySelector('[data-sc-stage]').style.height='100svh'}
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2
 const pinP=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))}
 function goStop(i){
+  if(i<0)return
   if(reduce){stops[i].scrollIntoView({behavior:'auto',block:'center'});return}
+  if(swipe){
+    const pg=document.querySelector('.pager'),bar=document.querySelector('.bar').getBoundingClientRect().bottom
+    const dy=pg.getBoundingClientRect().top-bar-6,near=Math.abs(dy)<60
+    const tr=track.getBoundingClientRect(),pad=parseFloat(getComputedStyle(track).paddingRight)||0
+    track.scrollTo({left:track.scrollLeft+stops[i].getBoundingClientRect().right-(tr.right-pad),behavior:near?'smooth':'instant'})
+    if(!near)scrollTo({top:scrollY+dy,behavior:'smooth'});return}
   const r=stopsSec.getBoundingClientRect(),top=scrollY+r.top
   scrollTo({top:top+(i/(N-1))*(r.height-innerHeight),behavior:'smooth'})}
 
@@ -140,10 +153,11 @@ function frame(){
   }
   /* the rail appears once the hero horizon has docked */
   rail.classList.toggle('on',reduce||hp>.985)
+  barEl.classList.toggle('solid',scrollY>vh*.5)
 
   /* stops: travel south (content moves right, revealing the next campus on the left) */
-  const sp=reduce?0:pinP(stopsSec)
-  if(!reduce){
+  const sp=reduce||swipe?0:pinP(stopsSec)
+  if(!reduce&&!swipe){
     const over=Math.max(0,track.scrollWidth-vw)
     track.style.transform='translate3d('+(over*sp).toFixed(1)+'px,0,0)'
   }
@@ -159,11 +173,13 @@ function frame(){
   const sr=stopsSec.getBoundingClientRect()
   let pos
   if(reduce){const c=stops.findIndex(s=>s.getBoundingClientRect().bottom>vh*.5);pos=c<0?N-1:c}
+  else if(swipe){const m=track.scrollWidth-track.clientWidth;pos=m>0?Math.abs(track.scrollLeft)/m*(N-1):0}
   else pos=sr.top>0?0:sp*(N-1)
+  pagerBtns.forEach((b,i)=>b.setAttribute('aria-current',Math.round(pos)===i?'true':'false'))
   railSegs.forEach((g,i)=>{g.classList.toggle('inked',drawn[i]>.85);g.classList.toggle('here',Math.round(pos)===i)})
   dot.style.transform='translate3d('+(vw-(100+200*pos)/1000*vw).toFixed(1)+'px,0,0)'
 }
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req)
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);track.addEventListener('scroll',req,{passive:true})
 window.addEventListener('load',req);req()
 })()
