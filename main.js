@@ -1,0 +1,156 @@
+/* DataCampus: page-specific behaviour.
+   The route horizon (hero dock + persistent rail), the southbound stops, and the comparison. */
+(function(){
+const $=s=>document.querySelector(s)
+const byId=Object.fromEntries(U.map(u=>[u.id,u]))
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const N=ORDER.length
+
+/* ---------- the horizon drawing: five campus skylines, north on the right ---------- */
+const inner=id=>SKY[id].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(/<title>.*?<\/title>/,'')
+function horizon(){
+  return '<svg viewBox="0 0 1000 66" preserveAspectRatio="xMidYMax meet">'+ORDER.map((id,i)=>
+    '<g class="seg" data-i="'+i+'" style="color:'+BRAND[id].draw+'"><svg x="'+(800-200*i)+'" y="0" width="200" height="60" viewBox="0 0 200 60" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">'+inner(id)+'</svg></g>').join('')+
+    '<path class="route" d="M0 62.5H1000"/></svg>'}
+$('#heroHorizon').innerHTML=horizon()
+$('#railHorizon').innerHTML=horizon()
+
+/* rail hit targets */
+const rail=$('#rail')
+rail.insertAdjacentHTML('beforeend',ORDER.map((id,i)=>'<button class="rail__hit" style="right:'+(i*20)+'%" data-i="'+i+'" aria-label="'+byId[id].name+'"><span>'+byId[id].name+'</span></button>').join(''))
+const railSegs=[...rail.querySelectorAll('.seg')]
+
+/* hero stations: the five logos standing over their campuses */
+$('#stations').innerHTML=ORDER.map(id=>'<span class="station"><img src="'+BRAND[id].logo+'" alt=""></span>').join('')
+const stations=[...document.querySelectorAll('.station')]
+
+/* ---------- act 2: the two ways ---------- */
+const pill=id=>'<li><img src="'+BRAND[id].logo+'" alt="">'+byId[id].name+'</li>'
+$('#wayEng').innerHTML='<h3>תואר ראשון הנדסי</h3><span class="deg">B.Sc. · 4 שנים</span><p>ארבע שנים בפקולטה להנדסה או למדעי הנתונים, עם פרויקטים ומעבדות, וסיום בתואר ראשון.</p><ul>'+['technion','biu','bgu'].map(pill).join('')+'</ul>'
+$('#wayAtuda').innerHTML='<h3>מסלול עתודה</h3><span class="deg">B.Sc. + M.Sc. · 3 + 1 שנים</span><p>שלוש שנים לתואר ראשון במדעי הנתונים ועוד שנה לתואר שני ללא תזה, במסגרת העתודה האקדמית.</p><ul>'+['haifa','ariel'].map(pill).join('')+'</ul>'
+
+/* ---------- act 3: the stops ---------- */
+const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>'
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5 9-10"/></svg>'
+$('#track').innerHTML=ORDER.map(id=>{const u=byId[id],b=BRAND[id]
+  return '<article class="stop" style="--c:'+b.draw+'" aria-label="'+u.name+'">'+
+  '<div class="stop__left"><div class="stop__id"><span class="stop__logo"><img src="'+b.logo+'" alt="סמל '+u.name+'"></span><div><h3>'+u.name+'</h3><span class="stop__city">'+u.city+' · '+u.subject+'</span></div></div>'+
+  '<dl class="stop__facts"><dt>מסלול</dt><dd>'+u.type+'</dd><dt>תארים</dt><dd><bdi>'+u.degrees+'</bdi></dd><dt>משך</dt><dd>'+u.years+'</dd><dt>היקף</dt><dd>'+u.credits+'</dd></dl>'+
+  '<p class="stop__desc">'+u.desc+'</p>'+
+  '<div class="stop__acts"><button class="btn" data-open="'+id+'">פרטים מלאים</button><button class="btn add" data-add="'+id+'" aria-pressed="false"></button></div></div>'+
+  '<div class="stop__draw" aria-hidden="true">'+SKY[id]+'</div></article>'}).join('')
+document.querySelectorAll('.stop__draw path,.stop__draw ellipse').forEach(p=>p.setAttribute('pathLength','1'))
+const stops=[...document.querySelectorAll('.stop')],drawn=stops.map(()=>reduce?1:0)
+stops.forEach((s,i)=>s.style.setProperty('--d',drawn[i]))
+
+/* ---------- act 4: compare ---------- */
+let sel=['technion','haifa'],topic=0
+const TOPICS=[
+ ['בקצרה',[['city','עיר'],['subject','תחום'],['type','מסלול'],['degrees','תארים'],['years','משך'],['credits','נקודות זכות']]],
+ ['מה לומדים',[['faculty','פקולטה'],['structure','מבנה'],['list','נושאים']]],
+ ['קבלה וקישורים',[['admission','תנאי קבלה'],['links','מסמכים וקישורים']]]]
+function val(u,k){
+  if(k==='list')return '<ul>'+u.list.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
+  if(k==='links')return u.links.map(([t,h])=>'<a href="'+h+'" target="_blank" rel="noopener">'+t+'</a>').join('')
+  if(k==='degrees')return '<bdi>'+u.degrees+'</bdi>'
+  return u[k]}
+function renderPicks(){
+  $('#picks').innerHTML=ORDER.map(id=>'<button class="pick" style="--c:'+BRAND[id].draw+'" data-pick="'+id+'" aria-pressed="'+sel.includes(id)+'"><img src="'+BRAND[id].logo+'" alt="">'+byId[id].name+'</button>').join('')
+  document.querySelectorAll('[data-add]').forEach(b=>{const on=sel.includes(b.dataset.add);b.setAttribute('aria-pressed',on);b.innerHTML=(on?tick+'בהשוואה':plus+'להשוואה')})}
+function renderTopics(){
+  $('#topics').innerHTML=TOPICS.map(([t],i)=>'<button class="topic" role="tab" aria-selected="'+(i===topic)+'" data-topic="'+i+'">'+t+'</button>').join('')}
+function renderTable(){
+  const us=ORDER.filter(id=>sel.includes(id)).map(id=>byId[id])
+  if(!us.length){$('#table').innerHTML='<p class="empty">בחרו מוסד אחד לפחות.</p>';return}
+  let h='<div class="table" style="--n:'+us.length+'"><div class="corner"></div>'+us.map(u=>'<div class="th" style="--c:'+BRAND[u.id].draw+'"><img src="'+BRAND[u.id].logo+'" alt="">'+u.name+'</div>').join('')
+  TOPICS[topic][1].forEach(([k,l],r)=>{h+='<div class="rh">'+l+'</div>'+us.map((u,c)=>'<div class="cell-in" style="--c:'+BRAND[u.id].draw+';animation-delay:'+(r*30+c*40)+'ms">'+val(u,k)+'</div>').join('')})
+  h+='</div>'
+  if(topic===0&&sel.includes('ariel'))h+='<p class="note">* באריאל מוצגים נתוני עדכון העתודה. בגיליון תשפ״ו מופיעות 116 נק״ז לתואר הראשון. שיטות הניקוד שונות בין המוסדות, ולכן מספר הנקודות לבדו אינו מדד לעומס.</p>'
+  $('#table').innerHTML=h}
+function toggle(id){
+  if(sel.includes(id))sel=sel.filter(x=>x!==id)
+  else{sel.push(id);if(sel.length>3)sel.shift()}
+  renderPicks();renderTable()}
+renderPicks();renderTopics();renderTable()
+
+/* ---------- details dialog ---------- */
+const dlg=$('#dlg');window.dlg=dlg
+const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 19 5 5m0 13V5h13"/></svg>'
+function openDetails(id){const u=byId[id],b=BRAND[id]
+  $('#dlgLogo').src=b.logo;$('#dlgTitle').textContent=u.name+' · '+u.city
+  const body=$('#dlgBody');body.style.setProperty('--c',b.draw)
+  body.innerHTML='<h2>'+u.subject+'</h2><p>'+u.desc+'</p><h4>מה לומדים</h4><ul>'+u.list.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>לפני ההרשמה</h4><p>'+u.note+'</p><h4>מסמכים וקישורים</h4>'+u.links.map(([t,h])=>'<a class="dlg__link" href="'+h+'" target="_blank" rel="noopener">'+t+arrow+'</a>').join('')
+  dlg.showModal();dlg.scrollTop=0}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open],[data-add],[data-pick],[data-topic],.rail__hit');if(!t)return
+  if(t.dataset.open)openDetails(t.dataset.open)
+  else if(t.dataset.add)toggle(t.dataset.add)
+  else if(t.dataset.pick)toggle(t.dataset.pick)
+  else if(t.dataset.topic){topic=+t.dataset.topic;renderTopics();renderTable()}
+  else goStop(+t.dataset.i)})
+
+/* ---------- scroll choreography ---------- */
+const hero=$('.hero'),far=$('.hz-far'),mid=$('.hz-mid'),stopsSec=$('#stops'),track=$('#track'),dot=$('#railDot')
+if(reduce){hero.querySelectorAll('[data-sc-cue]').forEach(n=>n.removeAttribute('data-sc-cue'));hero.removeAttribute('data-sc-act');stopsSec.removeAttribute('data-sc-act');hero.querySelector('[data-sc-stage]').style.height='100svh'}
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2
+const pinP=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))}
+function goStop(i){
+  if(reduce){stops[i].scrollIntoView({behavior:'auto',block:'center'});return}
+  const r=stopsSec.getBoundingClientRect(),top=scrollY+r.top
+  scrollTo({top:top+(i/(N-1))*(r.height-innerHeight),behavior:'smooth'})}
+
+let ticking=false
+function frame(){
+  ticking=false
+  const vw=innerWidth,vh=innerHeight,phone=vw<760
+  /* hero: the big horizon pushes in, then shrinks and docks into the rail */
+  const hp=reduce?1:pinP(hero),e=ease(clamp((hp-.12)/.8))
+  if(!reduce){
+    const s0=phone?2.9:2.15,b0=vh*(phone?.2:.15)
+    const s=lerp(s0,1,e),ty=-lerp(b0,2,e)
+    mid.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0) scale('+s.toFixed(4)+')'
+    mid.style.filter='grayscale('+e.toFixed(3)+')'
+    mid.style.opacity=hp>.985?0:(1-e*.6).toFixed(3)
+    far.style.transform='translate3d(0,'+(-hp*vh*.05).toFixed(1)+'px,0)'
+    far.style.opacity=(1-e*.75).toFixed(3)
+    const hh=vw*.066*s
+    stations.forEach((st,i)=>{
+      const x=vw-(100+200*i)/1000*vw*s
+      const top=vh+ty-hh*.95-(phone?54:74)-e*vh*.32
+      st.style.transform='translate3d('+x.toFixed(1)+'px,'+top.toFixed(1)+'px,0) translate(-50%,-50%)'
+      st.style.left='0px';st.style.top='0px'
+      st.style.opacity=clamp(1-e*1.6).toFixed(3)
+      st.style.setProperty('--stalk',(phone?28:44)+'px')})
+  }
+  /* the rail appears once the hero horizon has docked */
+  rail.classList.toggle('on',reduce||hp>.985)
+
+  /* stops: travel south (content moves right, revealing the next campus on the left) */
+  const sp=reduce?0:pinP(stopsSec)
+  if(!reduce){
+    const over=Math.max(0,track.scrollWidth-vw)
+    track.style.transform='translate3d('+(over*sp).toFixed(1)+'px,0,0)'
+  }
+  stops.forEach((s,i)=>{
+    if(reduce)return
+    const r=s.getBoundingClientRect(),cx=r.left+r.width/2
+    const horiz=clamp(1-(Math.abs(cx-vw/2)-vw*.12)/(vw*.42))
+    const vert=clamp((vh*.95-r.top)/(vh*.55))
+    const d=Math.min(horiz,vert)
+    if(d>drawn[i]){drawn[i]=d;s.style.setProperty('--d',d.toFixed(3))}})
+
+  /* rail: ink every campus you have passed, move the marker */
+  const sr=stopsSec.getBoundingClientRect()
+  let pos
+  if(reduce){const c=stops.findIndex(s=>s.getBoundingClientRect().bottom>vh*.5);pos=c<0?N-1:c}
+  else pos=sr.top>0?0:sp*(N-1)
+  railSegs.forEach((g,i)=>{g.classList.toggle('inked',drawn[i]>.85);g.classList.toggle('here',Math.round(pos)===i)})
+  dot.style.transform='translate3d('+(vw-(100+200*pos)/1000*vw).toFixed(1)+'px,0,0)'
+}
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req)
+window.addEventListener('load',req);req()
+})()
