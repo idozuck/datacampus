@@ -89,8 +89,8 @@ function frame(){
       const x=i===4?(vw-w)/2:(i%2===0?vw-g-w:g)
       const yb=(tier===0?vh*.545:Math.max(vh*.5,380))+row*(h+gap)
       return {x,y:yb-h,s,o:1}}
-    const back=i%2===1,s=back?1.12:1.48,w=bw*s,h=bh*s
-    const cx=vw-(i+.5)*bw,yb=vh*(back?.79:.85)
+    const back=i%2===1,f=clamp(vh/860,.78,1),s=(back?1.12:1.48)*f,w=bw*s,h=bh*s
+    const cx=vw-(i+.5)*bw,yb=vh*(back?.82:.9)
     return {x:Math.min(Math.max(cx-w/2,vw*.012),vw*.988-w),y:yb-h,s,o:back?.82:1}}
   hsegs.forEach((g,i)=>{
     const a=start(i),ei=reduce?0:ease(clamp((hp-.12-i*.035)/.7))
