@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DataCampus · לימודי נתונים מהכרמל עד הנגב</title>
-<meta name="description" content="חמש תוכניות לתואר בהנדסה ובמדעי הנתונים בישראל, מהטכניון ועד בן־גוריון, כולל מסלולי עתודה והשוואה ביניהן.">
+<meta name="description" content="חמש תוכניות לתואר בהנדסה ובמדעי הנתונים בישראל, מהטכניון ועד בן־גוריון, כולם במסלול העתודה האקדמית, והשוואה ביניהן.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F1720'/><path d='M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3' fill='none' stroke='%23ECEEF0' stroke-width='2'/></svg>">
 <link rel="preload" href="rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="scrollcraft.css?v=5">
+<link rel="stylesheet" href="scrollcraft.css?v=6">
 <style>
 @font-face{font-family:Rubik;src:url(rubik-hebrew.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(rubik-latin.woff2) format("woff2");font-weight:300 900}
@@ -35,6 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .bar__end{margin-inline-start:auto;display:flex;align-items:center;gap:var(--sc-4)}
 .manta{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--sc-ink);font-size:.86rem;font-weight:500;padding:4px 12px 4px 4px;border-radius:40px;background:color-mix(in oklab,var(--sc-surface) 88%,transparent);box-shadow:0 0 0 1px var(--sc-hairline);backdrop-filter:blur(6px)}
 .manta img{width:30px;height:30px}
+.bar .manta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--sc-ink);color:var(--sc-canvas);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 18px;border-radius:40px;transition:transform .14s var(--ease),background .16s}
 .cta:active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.cta:hover{background:var(--sc-accent)}.manta:hover{box-shadow:0 0 0 1px var(--sc-hairline-strong)}}
@@ -163,8 +164,10 @@ dialog[open]{animation:dlg .26s var(--ease)}
 
 /* ------------------------------------------------------------- phone */
 @media(max-width:760px){
-  .manta span,.bar .cta span{display:none}
-  .bar .cta{padding:10px 12px}
+  .bar .cta{padding:9px 14px;gap:6px}
+  .bar .manta{padding:4px}
+  .bar .manta span{display:none}
+  .bar .mark{font-size:.95rem}
   .hero__copy{top:92px;max-width:92vw}
   .hero__beat{inset-inline:var(--sc-gutter);bottom:calc(var(--rail-h) + 14vh);font-size:1.9rem;text-align:right}
   .hero__copy h1{font-size:clamp(2.6rem,12vw,3.6rem)}
@@ -201,10 +204,10 @@ dialog[open]{animation:dlg .26s var(--ease)}
 <span data-sc-progress></span>
 
 <header class="bar">
+  <a class="manta" href="https://atuda.org.il/" target="_blank" rel="noopener" title="מנט״א · המנהלת לכוח אדם טכנולוגי אקדמי"><img src="logos/manta.png" alt="סמל מנט״א" width="30" height="30"><span>מנט״א</span></a>
   <a class="mark" href="#top" aria-label="DataCampus, לראש העמוד"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F1720"/><path d="M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3" fill="none" stroke="#ECEEF0" stroke-width="2" stroke-linejoin="round"/></svg>DataCampus</a>
   <div class="bar__end">
-    <a class="manta" href="https://atuda.org.il/" target="_blank" rel="noopener" title="מנט״א · המנהלת לכוח אדם טכנולוגי אקדמי"><img src="logos/manta.png" alt="סמל מנט״א" width="30" height="30"><span>מנט״א</span></a>
-    <a class="cta" href="#compare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg><span>השוואה</span></a>
+    <a class="cta" href="#compare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M4 7h16M12 3l-1 1M12 3l1 1"/><path d="M4 7l-2.5 6a3 3 0 0 0 5 0L4 7zM20 7l-2.5 6a3 3 0 0 0 5 0L20 7z"/></svg><span>השוואה</span></a>
   </div>
 </header>
 
@@ -216,7 +219,7 @@ dialog[open]{animation:dlg .26s var(--ease)}
       <svg class="hz-far" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1000 58Q965 26 905 36T790 52Q720 70 650 66T530 60Q480 40 430 50T330 66Q260 76 190 70T70 72Q35 70 0 76V100H1000Z"/></svg>
       <div class="hero__copy" data-sc-cue="0 0.5 0">
         <h1>לימודי נתונים,<br><em>מהכרמל</em> עד הנגב</h1>
-        <p>חמש תוכניות לתואר בהנדסה ובמדעי הנתונים, מסלולים רגילים ומסלולי עתודה.</p>
+        <p>חמש תוכניות עתודה לתואר בהנדסה ובמדעי הנתונים, מהטכניון ועד בן־גוריון.</p>
       </div>
       <p class="hero__beat" data-sc-cue="0.55">חמישה מוסדות. מהטכניון בצפון עד בן־גוריון בדרום.</p>
       <div class="hz-mid" id="heroHorizon" aria-hidden="true"></div>
@@ -227,7 +230,7 @@ dialog[open]{animation:dlg .26s var(--ease)}
   <!-- 2 · ORIENTATION: flow, the quiet act before the peak -->
   <section class="ways" id="ways">
     <div class="sc-wrap ways__grid">
-      <div data-sc-in><h2>שתי דרכים לאותו מקצוע</h2></div>
+      <div data-sc-in><h2>עתודה אחת, שני מבנים</h2></div>
       <div class="way" data-sc-reveal="left" data-sc-reveal-at="0.05 0.35" id="wayEng"></div>
       <div class="way" data-sc-reveal="left" data-sc-reveal-at="0.12 0.42" id="wayAtuda"></div>
     </div>
@@ -252,7 +255,7 @@ dialog[open]{animation:dlg .26s var(--ease)}
       <p class="disclaimer" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>הנתונים נכונים ל־16 בדצמבר 2026. האוניברסיטאות רשאיות לשנות את תוכניות הלימודים, היקף הנקודות ותנאי הקבלה בכל עת, ובכל מקרה של סתירה, מה שכתוב באתר האוניברסיטה הוא הקובע.</span></p>
       <footer class="foot">
         <p><strong>הנתונים נכונים ל־16 בדצמבר 2026. האוניברסיטאות רשאיות לשנות את תוכניות הלימודים, היקף הנקודות ותנאי הקבלה בכל עת, ובכל מקרה של סתירה, מה שכתוב באתר האוניברסיטה הוא הקובע.</strong> DataCampus הוא מדריך עצמאי. המידע מבוסס על דפי האוניברסיטאות, תוכניות הלימודים ועדכוני העתודה, וכדאי לאמת אותו מול השנתון של שנת הכניסה. הסמלים שייכים למוסדות ומוצגים לצורך זיהוי בלבד. המדריך אינו מייצג את המוסדות או את צה״ל.</p>
-        <p>מסלולי העתודה מנוהלים על ידי <a href="https://atuda.org.il/" target="_blank" rel="noopener">מנט״א</a>. קווי הרקיע צוירו לפי תצלומים מוויקישיתוף.</p>
+        <p>כל המסלולים באתר הם מסלולי עתודה, ומנוהלים על ידי <a href="https://atuda.org.il/" target="_blank" rel="noopener">מנט״א</a>. קווי הרקיע צוירו לפי תצלומים מוויקישיתוף.</p>
       </footer>
     </div>
   </section>
@@ -270,11 +273,11 @@ dialog[open]{animation:dlg .26s var(--ease)}
   <div class="dlg__body" id="dlgBody"></div>
 </dialog>
 
-<script src="sky.js?v=5"></script>
-<script src="brand.js?v=5"></script>
-<script src="data.js?v=5"></script>
-<script src="main.js?v=5"></script>
-<script src="scrollcraft.js?v=5"></script>
+<script src="sky.js?v=6"></script>
+<script src="brand.js?v=6"></script>
+<script src="data.js?v=6"></script>
+<script src="main.js?v=6"></script>
+<script src="scrollcraft.js?v=6"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
 </html>

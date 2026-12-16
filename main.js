@@ -28,8 +28,8 @@ const stations=[...document.querySelectorAll('.station')]
 
 /* ---------- act 2: the two ways ---------- */
 const pill=id=>'<li><img src="'+BRAND[id].logo+'" alt="">'+byId[id].name+'</li>'
-$('#wayEng').innerHTML='<h3>תואר ראשון הנדסי</h3><span class="deg">B.Sc. · 4 שנים</span><p>ארבע שנים בפקולטה להנדסה או למדעי הנתונים, עם פרויקטים ומעבדות, וסיום בתואר ראשון.</p><ul>'+['technion','biu','bgu'].map(pill).join('')+'</ul>'
-$('#wayAtuda').innerHTML='<h3>מסלול עתודה</h3><span class="deg">B.Sc. + M.Sc. · 3 + 1 שנים</span><p>שלוש שנים לתואר ראשון במדעי הנתונים ועוד שנה לתואר שני ללא תזה, במסגרת העתודה האקדמית.</p><ul>'+['haifa','ariel'].map(pill).join('')+'</ul>'
+$('#wayEng').innerHTML='<h3>עתודה · תואר הנדסי</h3><span class="deg">B.Sc. · 4 שנים</span><p>ארבע שנים לתואר ראשון הנדסי בפקולטה להנדסה או למדעי הנתונים, עם פרויקטים ומעבדות.</p><ul>'+['technion','biu','bgu'].map(pill).join('')+'</ul>'
+$('#wayAtuda').innerHTML='<h3>עתודה · ראשון ושני</h3><span class="deg">B.Sc. + M.Sc. · 3 + 1 שנים</span><p>שלוש שנים לתואר ראשון במדעי הנתונים ועוד שנה לתואר שני ללא תזה.</p><ul>'+['haifa','ariel'].map(pill).join('')+'</ul>'
 
 /* ---------- act 3: the stops ---------- */
 const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>'
