@@ -7,7 +7,7 @@
 <meta name="description" content="חמישה מסלולי עתודה ללימודי דאטה סיינס ובינה מלאכותית, מהטכניון ועד בן־גוריון: מה מייחד כל מסלול, וקישורים לאתר ולסילבוס.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F1720'/><path d='M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3' fill='none' stroke='%23ECEEF0' stroke-width='2'/></svg>">
 <link rel="preload" href="rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="scrollcraft.css?v=18">
+<link rel="stylesheet" href="scrollcraft.css?v=19">
 <style>
 @font-face{font-family:Rubik;src:url(rubik-hebrew.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(rubik-latin.woff2) format("woff2");font-weight:300 900}
@@ -128,7 +128,7 @@ html.snap .ways{scroll-snap-align:start;scroll-snap-stop:always}
 html.snap .foot{scroll-snap-align:end;scroll-snap-stop:always}
 /* logos that jump */
 button.station{padding:0;cursor:pointer;border:0}
-.station .nm{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(.74rem,.56rem + .3vw,.92rem);font-weight:600;color:var(--sc-ink);pointer-events:none}
+.station .nm{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:3px 10px 4px;border-radius:40px;background:color-mix(in oklab,#fff 82%,transparent);box-shadow:0 0 0 1px var(--sc-hairline);backdrop-filter:blur(6px);font-family:var(--sc-font-display);font-size:clamp(.72rem,.62rem + .25vw,.86rem);font-weight:500;letter-spacing:.005em;line-height:1.2;color:#14233F;pointer-events:none}
 .hz-fore{pointer-events:none}.hz-fore .station{pointer-events:auto}
 .way li button{display:flex;align-items:center;gap:8px;font:inherit;color:inherit;padding:0;background:none;border:0;cursor:pointer}
 .way li{transition:box-shadow .15s}
@@ -167,7 +167,7 @@ button.station{padding:0;cursor:pointer;border:0}
   .hero__src{font-size:.78rem}
   .hero__atuda{display:none}
   .station{width:38px}
-  .station .nm{bottom:calc(100% + 5px);font-size:.68rem}
+  .station .nm{bottom:calc(100% + 6px);padding:2px 7px 3px;font-size:.66rem}
   .hz-far{height:34vh;bottom:16vh}
   .ways__grid{grid-template-columns:1fr}
   .stop{width:84vw;grid-template-columns:1fr;grid-template-rows:auto auto;gap:var(--sc-4)}
@@ -243,11 +243,11 @@ button.station{padding:0;cursor:pointer;border:0}
 </nav>
 
 
-<script src="sky.js?v=18"></script>
-<script src="brand.js?v=18"></script>
-<script src="data.js?v=18"></script>
-<script src="main.js?v=18"></script>
-<script src="scrollcraft.js?v=18"></script>
+<script src="sky.js?v=19"></script>
+<script src="brand.js?v=19"></script>
+<script src="data.js?v=19"></script>
+<script src="main.js?v=19"></script>
+<script src="scrollcraft.js?v=19"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
 </html>
