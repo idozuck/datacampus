@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DataCampus · לימודי נתונים מהכרמל עד הנגב</title>
-<meta name="description" content="חמש תוכניות לתואר בהנדסה ובמדעי הנתונים בישראל, מהטכניון ועד בן־גוריון, כולם במסלול העתודה האקדמית, והשוואה ביניהן.">
+<title>DataCampus · לימודי דאטה סיינס ובינה מלאכותית</title>
+<meta name="description" content="חמישה מסלולי עתודה ללימודי דאטה סיינס ובינה מלאכותית, מהטכניון ועד בן־גוריון: מה מייחד כל מסלול, וקישורים לאתר ולסילבוס.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F1720'/><path d='M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3' fill='none' stroke='%23ECEEF0' stroke-width='2'/></svg>">
 <link rel="preload" href="rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="scrollcraft.css?v=12">
+<link rel="stylesheet" href="scrollcraft.css?v=14">
 <style>
 @font-face{font-family:Rubik;src:url(rubik-hebrew.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(rubik-latin.woff2) format("woff2");font-weight:300 900}
@@ -21,7 +21,7 @@
   --ease:cubic-bezier(.23,1,.32,1);
 }
 html,body{overflow-x:clip}
-body{color:var(--sc-ink);background:var(--sc-canvas);padding-bottom:var(--rail-h)}
+body{color:var(--sc-ink);background:var(--sc-canvas)}
 .sc-display{font-weight:700;letter-spacing:-.035em}
 ::selection{background:var(--sc-accent);color:#fff}
 a:focus-visible,button:focus-visible{outline:2px solid var(--sc-accent);outline-offset:4px;border-radius:6px}
@@ -38,9 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .manta{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--sc-ink);font-size:.86rem;font-weight:500;padding:4px 12px 4px 4px;border-radius:40px;background:color-mix(in oklab,var(--sc-surface) 88%,transparent);box-shadow:0 0 0 1px var(--sc-hairline);backdrop-filter:blur(6px)}
 .manta img{width:30px;height:30px}
 .bar .manta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--sc-ink);color:var(--sc-canvas);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 18px;border-radius:40px;transition:transform .14s var(--ease),background .16s}
-.cta:active{transform:scale(.97)}
-@media(hover:hover) and (pointer:fine){.cta:hover{background:var(--sc-accent)}.manta:hover{box-shadow:0 0 0 1px var(--sc-hairline-strong)}}
+@media(hover:hover) and (pointer:fine){.manta:hover{box-shadow:0 0 0 1px var(--sc-hairline-strong)}}
 
 /* ------------------------------------------------------------- hero: layered horizon */
 .hero__stage{overflow:hidden;background:var(--sc-canvas)}
@@ -49,7 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .hero__copy{position:absolute;inset-inline-start:var(--sc-gutter);top:clamp(96px,17vh,190px);max-width:92vw;z-index:2}
 .hero__copy h1{font-size:clamp(3rem,1.2rem + 6.2vw,7.4rem);line-height:.98;margin:0;text-wrap:balance}
 .hero__copy h1 em{font-style:normal;color:var(--sc-accent)}
-.hero__copy p{margin:var(--sc-5) 0 0;max-width:34ch;font-size:var(--sc-t-lg);line-height:1.5;color:var(--sc-ink-soft)}
+.hero__copy p{margin:var(--sc-5) 0 0;max-width:46ch;font-size:var(--sc-t-lg);line-height:1.5;color:var(--sc-ink-soft)}
 .hero__tag{position:absolute;inset-inline-start:var(--sc-gutter);bottom:clamp(14px,3.2vh,36px);margin:0;z-index:4;font-size:clamp(1.05rem,.8rem + .9vw,1.6rem);font-weight:700;letter-spacing:-.02em;color:var(--sc-ink)}
 .hz-mid{position:absolute;inset:0;z-index:3;pointer-events:none}
 .hseg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter,opacity}
@@ -101,85 +99,41 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .stop__logo img{width:72%;height:72%;object-fit:contain}
 .stop h3{margin:0;font-size:var(--sc-t-2xl);line-height:1.02;letter-spacing:-.035em}
 .stop__city{display:block;font-size:var(--sc-t-sm);color:var(--sc-ink-soft);margin-top:4px}
-.stop__facts{grid-column:1;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:.95rem;border-top:1px solid var(--sc-hairline-strong);padding-top:var(--sc-4)}
-.stop__facts dt{color:var(--sc-ink-soft)}
-.stop__facts dd{margin:0;font-weight:500}
-.stop__desc{margin:var(--sc-4) 0 0;color:var(--sc-ink-soft);line-height:1.6;font-size:.95rem;max-width:44ch}
-.stop__acts{display:flex;gap:10px;margin-top:var(--sc-5);flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;padding:10px 16px;border-radius:40px;box-shadow:0 0 0 1px var(--sc-hairline-strong);transition:transform .14s var(--ease),background .16s,color .16s,box-shadow .16s}
-.btn:active{transform:scale(.97)}
-.btn.add[aria-pressed="true"]{background:var(--c);color:#fff;box-shadow:none}
-.btn.add svg{width:16px;height:16px}
-@media(hover:hover) and (pointer:fine){.btn:hover{box-shadow:0 0 0 1px var(--sc-ink)}}
+.stop__tag{display:inline-block;margin-top:var(--sc-5);padding:6px 14px;border-radius:40px;background:color-mix(in oklab,var(--c) 11%,var(--sc-surface));color:var(--sc-ink);font-size:.92rem;font-weight:600;box-shadow:0 0 0 1px color-mix(in oklab,var(--c) 38%,transparent)}
+.stop__links{display:flex;flex-direction:column;margin:var(--sc-5) 0 0;padding:0;list-style:none;border-top:1px solid var(--sc-hairline-strong);max-width:46ch}
+.stop__links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:10px 2px;border-bottom:1px solid var(--sc-hairline);color:var(--sc-ink);text-decoration:none;font-weight:500;line-height:1.35;transition:color .15s,opacity .15s}
+.stop__links svg{flex:none;width:16px;height:16px;color:var(--c);transition:transform .18s var(--ease)}
+.stop__links a:active{opacity:.7}
+@media(hover:hover) and (pointer:fine){.stop__links a:hover{color:var(--c)}.stop__links a:hover svg{transform:translate(-3px,-3px)}}
 .stop__draw{grid-column:2;grid-row:1/3;align-self:end;color:var(--c)}
 .stop__draw svg{display:block;width:100%;height:auto;overflow:visible}
 .stop__draw path,.stop__draw ellipse{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d,0))}
 .stop__draw [fill]{fill-opacity:calc(var(--d,0) * .14)}
 .stop__left{grid-column:1;grid-row:1/3;align-self:center}
 
-/* ------------------------------------------------------------- compare (close) */
-.compare{padding-block:clamp(80px,12vh,140px) var(--sc-8);background:var(--sc-surface);border-top:1px solid var(--sc-hairline)}
-.compare h2{margin:0;font-size:var(--sc-t-3xl);line-height:1}
-.compare .lede{margin:var(--sc-3) 0 var(--sc-7);color:var(--sc-ink-soft)}
-.picks{display:flex;flex-wrap:wrap;gap:10px}
-.pick{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:40px;background:var(--sc-canvas);box-shadow:0 0 0 1px var(--sc-hairline);font-weight:500;font-size:.95rem;transition:background .16s,color .16s,box-shadow .16s,transform .14s var(--ease)}
-.pick img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
-.pick:active{transform:scale(.97)}
-.pick[aria-pressed="true"]{background:var(--c);color:#fff;box-shadow:none}
-.topics{display:inline-flex;margin:var(--sc-6) 0 var(--sc-5);padding:4px;border-radius:40px;background:var(--sc-canvas);box-shadow:0 0 0 1px var(--sc-hairline)}
-.topic{padding:8px 18px;border-radius:40px;font-weight:500;font-size:.92rem;color:var(--sc-ink-soft);transition:background .16s,color .16s}
-.topic[aria-selected="true"]{background:var(--sc-ink);color:var(--sc-canvas)}
-.table{display:grid;grid-template-columns:minmax(110px,160px) repeat(var(--n),minmax(0,1fr));border-top:1px solid var(--sc-hairline-strong)}
-.table>div{padding:14px 12px;border-bottom:1px solid var(--sc-hairline);line-height:1.55;font-size:.95rem}
-.table .th{font-weight:600;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--c)}
-.table .th img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;box-shadow:0 0 0 1px var(--sc-hairline)}
-.table .rh{color:var(--sc-ink-soft);font-size:.88rem}
-.table ul{margin:0;padding-inline-start:18px}.table li{margin-bottom:4px}.table li::marker{color:var(--c)}
-.table a{color:var(--sc-ink);text-underline-offset:3px;display:block;margin-bottom:4px}
-.table .cell-in{animation:cellIn .32s var(--ease) both}
-@keyframes cellIn{from{opacity:0;transform:translateY(6px)}}
-.note{font-size:.84rem;color:var(--sc-ink-soft);margin-top:var(--sc-4);max-width:70ch}
-.empty{padding:var(--sc-7);text-align:center;color:var(--sc-ink-soft);border:1px dashed var(--sc-hairline-strong);border-radius:16px}
-.foot{margin-top:clamp(64px,10vh,120px);padding-top:var(--sc-5);border-top:1px solid var(--sc-hairline);display:flex;flex-wrap:wrap;gap:var(--sc-4) var(--sc-7);font-size:.82rem;color:var(--sc-ink-soft);line-height:1.6}
-.foot p{margin:0;max-width:60ch}
-.foot strong{color:var(--sc-ink);font-weight:500}
-.disclaimer{display:flex;gap:10px;align-items:flex-start;margin:var(--sc-6) 0 0;padding:14px 16px;border-radius:14px;background:var(--sc-canvas);box-shadow:0 0 0 1px var(--sc-hairline-strong);font-size:.9rem;line-height:1.6;color:var(--sc-ink);max-width:80ch}
-.disclaimer svg{flex:none;margin-top:2px;color:var(--sc-accent)}
-.dlg__note{margin-top:var(--sc-6);font-size:.84rem;color:var(--sc-ink-soft);border-top:1px solid var(--sc-hairline);padding-top:var(--sc-4)}
+/* ------------------------------------------------------------- footer: the dated note and sources */
+.foot{background:var(--sc-surface);border-top:1px solid var(--sc-hairline);padding:clamp(40px,7vh,72px) 0 calc(var(--rail-h) + 28px)}
+.foot__in{display:flex;flex-wrap:wrap;gap:var(--sc-4) var(--sc-7);font-size:.84rem;color:var(--sc-ink-soft);line-height:1.65}
+.foot p{margin:0;max-width:62ch}
+.foot strong{color:var(--sc-ink);font-weight:600}
+.foot a{color:var(--sc-ink);text-underline-offset:3px}
+/* the source note on the landing screen */
+.hero__src{position:absolute;inset-inline-start:var(--sc-gutter);bottom:clamp(18px,4.5vh,44px);margin:0;max-width:min(64ch,calc(100vw - 2*var(--sc-gutter)));z-index:5;font-size:.86rem;line-height:1.6;color:var(--sc-ink-soft)}
+.hero__src a{color:var(--sc-ink);text-underline-offset:3px}
 
-/* ------------------------------------------------------------- details dialog */
-dialog{border:0;padding:0;border-radius:22px;width:min(720px,94vw);max-height:88svh;background:var(--sc-surface);color:var(--sc-ink);box-shadow:0 30px 80px -20px rgb(15 23 32/.45)}
-dialog::backdrop{background:rgb(15 23 32/.45);backdrop-filter:blur(4px)}
-dialog[open]{animation:dlg .26s var(--ease)}
-@keyframes dlg{from{opacity:0;transform:translateY(10px) scale(.985)}}
-.dlg__top{position:sticky;top:0;display:flex;align-items:center;gap:14px;padding:16px 22px;background:var(--sc-surface);border-bottom:1px solid var(--sc-hairline);z-index:1}
-.dlg__top img{width:40px;height:40px;object-fit:contain}
-.dlg__top strong{font-size:1.05rem}
-.dlg__close{margin-inline-start:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 1px var(--sc-hairline)}
-.dlg__body{padding:22px 22px 28px}
-.dlg__body h2{margin:0;font-size:var(--sc-t-xl);letter-spacing:-.02em}
-.dlg__body h4{margin:var(--sc-6) 0 var(--sc-2);font-size:1rem}
-.dlg__body p,.dlg__body li{color:var(--sc-ink-soft);line-height:1.65}
-.dlg__body li::marker{color:var(--c)}
-.dlg__link{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:var(--sc-canvas);margin-top:8px;color:var(--sc-ink);text-decoration:none;font-weight:500}
-@media(hover:hover) and (pointer:fine){.dlg__link:hover{background:#E1E5E9}}
-
-/* ------------------------------------------------------------- phone */
-
-/* one gesture = one screen: mandatory snap points at each beat; the comparison scrolls freely inside */
+/* one gesture = one screen: mandatory snap points at each beat */
 html.snap{scroll-snap-type:y mandatory}
 .hero,.stops{position:relative}
 .snap-mark{position:absolute;inset-inline-start:0;width:1px;height:1px;pointer-events:none;visibility:hidden;scroll-snap-align:start;scroll-snap-stop:always}
-html.snap .ways,html.snap .compare{scroll-snap-align:start;scroll-snap-stop:always}
+html.snap .ways{scroll-snap-align:start;scroll-snap-stop:always}
+html.snap .foot{scroll-snap-align:end;scroll-snap-stop:always}
 /* logos that jump */
 button.station{padding:0;cursor:pointer;border:0}
+.station .nm{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(.74rem,.56rem + .3vw,.92rem);font-weight:600;color:var(--sc-ink);pointer-events:none}
 .hz-fore{pointer-events:none}.hz-fore .station{pointer-events:auto}
 .way li button{display:flex;align-items:center;gap:8px;font:inherit;color:inherit;padding:0;background:none;border:0;cursor:pointer}
 .way li{transition:box-shadow .15s}
 @media(hover:hover) and (pointer:fine){.way li:hover{box-shadow:0 0 0 1px var(--sc-ink)}}
-button.stop__logo{border:0;padding:0;cursor:pointer}
-.table .th button{display:flex;align-items:center;gap:10px;font:inherit;color:inherit;padding:0;background:none;border:0;cursor:pointer;text-align:start}
-#dlgLogo{cursor:pointer}
 /* the pager: only in the phone swipe layout */
 .pager{display:none}
 .stops.swipe .stops__stage{height:auto;overflow:visible;padding:clamp(76px,12vh,110px) 0 calc(var(--rail-h) + 28px)}
@@ -187,47 +141,38 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
 .stops.swipe .track{width:auto;transform:none!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sc-gutter);padding-inline:var(--sc-gutter);padding-bottom:6px;gap:14px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .stops.swipe .track::-webkit-scrollbar{display:none}
 .stops.swipe .stop{width:calc(100vw - 2*var(--sc-gutter) - 28px);scroll-snap-align:start;scroll-snap-stop:always;background:var(--sc-surface);border-radius:22px;padding:18px 18px 14px;box-shadow:0 0 0 1px var(--sc-hairline)}
-.stops.swipe .pager{display:flex;justify-content:center;gap:10px;margin:0 var(--sc-gutter) 16px}
-.pager button{width:44px;height:44px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;box-shadow:0 0 0 1px var(--sc-hairline);transition:box-shadow .15s,transform .15s}
-.pager button img{width:64%;height:64%;object-fit:contain}
-.pager button[aria-current="true"]{box-shadow:0 0 0 2px var(--c);transform:scale(1.08)}
+.stops.swipe .pager{display:flex;justify-content:space-between;gap:4px;margin:0 var(--sc-gutter) 16px}
+.pager button{flex:1;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0}
+.pager .lg{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px var(--sc-hairline);transition:box-shadow .15s,transform .15s}
+.pager img{width:64%;height:64%;object-fit:contain}
+.pager .nm{font-size:.68rem;font-weight:600;color:var(--sc-ink-soft);line-height:1.1;white-space:nowrap}
+.pager button[aria-current="true"] .lg{box-shadow:0 0 0 2px var(--c);transform:scale(1.08)}
+.pager button[aria-current="true"] .nm{color:var(--sc-ink)}
+
+/* ------------------------------------------------------------- phone */
 @media(max-width:760px){
-  .stop__acts{margin-top:14px}
-  .stop__acts .btn{flex:1;justify-content:center;min-height:44px}
   .stop h3{font-size:1.5rem!important}
   .stop__logo{width:56px!important}
-  .stop__facts{font-size:.88rem}
-  .stops.swipe .stop__desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.88rem;margin-top:10px}
+  .stop__tag{margin-top:12px;font-size:.86rem}
+  .stop__links{margin-top:14px}
   .stops.swipe .stop__draw svg{max-height:84px;width:auto;max-width:100%;margin-inline:auto}
   .stops.swipe .stops__stage{padding-top:84px}
-  .picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .pick{font-size:.82rem;padding:5px 10px 5px 5px;gap:6px;min-height:44px}
-  .pick img{width:30px;height:30px;flex:none}
   .way li{padding:7px 14px 7px 7px}
-  .pick{min-height:44px}
-  .topics{display:flex;width:100%}.topic{flex:1;min-height:40px}
   .rail__hit span{display:none}
-  .bar .cta{padding:9px 14px;gap:6px}
   .bar .manta{padding:4px}
   .bar .manta span{display:none}
   .bar .mark{font-size:.95rem}
   .hero__copy{top:92px;max-width:92vw}
-  .hero__copy h1{font-size:clamp(2.6rem,12vw,3.6rem)}
+  .hero__copy h1{font-size:clamp(2rem,9.6vw,3rem)}
   .hero__copy p{font-size:1rem;max-width:30ch}
+  .hero__src{font-size:.78rem}
   .station{width:38px}
+  .station .nm{bottom:calc(100% + 5px);font-size:.68rem}
   .hz-far{height:34vh;bottom:16vh}
   .ways__grid{grid-template-columns:1fr}
   .stop{width:84vw;grid-template-columns:1fr;grid-template-rows:auto auto;gap:var(--sc-4)}
   .stop__left{grid-column:1;grid-row:1}
   .stop__draw{grid-column:1;grid-row:2}
-  .stop h3{font-size:1.7rem}
-  .stop__desc{display:none}
-  .table{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-  .table .rh{grid-column:1/-1;padding-bottom:2px;border-bottom:0;font-weight:600;color:var(--sc-ink)}
-  .table .corner{display:none}
-  .table>div{padding:10px 8px;font-size:.86rem}
-  .table .th{flex-direction:column;align-items:flex-start;font-size:.8rem}
-  .topic{padding:8px 12px;font-size:.85rem}
 }
 
 /* ------------------------------------------------------------- reduced motion: same content, no travel */
@@ -247,9 +192,6 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
 <header class="bar">
   <a class="manta" href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%A2%D7%AA%D7%95%D7%93%D7%94-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA/" target="_blank" rel="noopener" title="מנט״א · המנהלת לכוח אדם טכנולוגי אקדמי"><img src="logos/manta.png" alt="סמל מנט״א" width="30" height="30"><span>מנט״א</span></a>
   <a class="mark" href="#top" aria-label="DataCampus, לראש העמוד"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F1720"/><path d="M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3" fill="none" stroke="#ECEEF0" stroke-width="2" stroke-linejoin="round"/></svg>DataCampus</a>
-  <div class="bar__end">
-    <a class="cta" href="#compare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M4 7h16M12 3l-1 1M12 3l1 1"/><path d="M4 7l-2.5 6a3 3 0 0 0 5 0L4 7zM20 7l-2.5 6a3 3 0 0 0 5 0L20 7z"/></svg><span>השוואה</span></a>
-  </div>
 </header>
 
 <main id="top">
@@ -259,11 +201,12 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
     <div data-sc-stage class="hero__stage">
       <svg class="hz-far" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1000 58Q965 26 905 36T790 52Q720 70 650 66T530 60Q480 40 430 50T330 66Q260 76 190 70T70 72Q35 70 0 76V100H1000Z"/></svg>
       <div class="hero__copy" data-sc-cue="0 0.5 0">
-        <h1>לימודי נתונים,<br><em>מהכרמל</em> עד הנגב</h1>
-        <p>חמש תוכניות עתודה לתואר בהנדסה ובמדעי הנתונים, מהטכניון ועד בן־גוריון.</p>
+        <h1>לימודי דאטה סיינס<br><em>ובינה מלאכותית</em></h1>
+        <p>חמישה מסלולי עתודה, מהטכניון בצפון ועד <span style="white-space:nowrap">בן־גוריון</span> בדרום.</p>
       </div>
       <div class="hz-mid" id="heroHorizon" aria-hidden="true"></div>
       <div class="hz-fore" id="stations" aria-hidden="true"></div>
+      <p class="hero__src" data-sc-cue="0 0.5 0">הנתונים הקובעים הם אלה שמפורסמים באתרי המוסדות ובחוברת <a href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%A2%D7%AA%D7%95%D7%93%D7%94-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA/" target="_blank" rel="noopener">העתודה האקדמית הטכנולוגית בצה״ל</a>.</p>
     </div>
   </section>
 
@@ -284,21 +227,12 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
     </div>
   </section>
 
-  <!-- 4 · CONTROL (close): the working comparison, holds to the end -->
-  <section class="compare" id="compare">
-    <div class="sc-wrap">
-      <h2>השוואה</h2>
-      <p class="lede">בחרו עד שלושה מוסדות ונושא אחד. הטבלה מתעדכנת מיד.</p>
-      <div class="picks" id="picks" role="group" aria-label="בחירת מוסדות להשוואה"></div>
-      <div class="topics" id="topics" role="tablist" aria-label="נושא ההשוואה"></div>
-      <div id="table" aria-live="polite"></div>
-      <p class="disclaimer" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>הנתונים נכונים ל־16 בדצמבר 2026. האוניברסיטאות רשאיות לשנות את תוכניות הלימודים, היקף הנקודות ותנאי הקבלה בכל עת, ובכל מקרה של סתירה, מה שכתוב באתר האוניברסיטה הוא הקובע.</span></p>
-      <footer class="foot">
-        <p><strong>הנתונים נכונים ל־16 בדצמבר 2026. האוניברסיטאות רשאיות לשנות את תוכניות הלימודים, היקף הנקודות ותנאי הקבלה בכל עת, ובכל מקרה של סתירה, מה שכתוב באתר האוניברסיטה הוא הקובע.</strong> DataCampus הוא מדריך עצמאי. המידע מבוסס על דפי האוניברסיטאות, תוכניות הלימודים ועדכוני העתודה, וכדאי לאמת אותו מול השנתון של שנת הכניסה. הסמלים שייכים למוסדות ומוצגים לצורך זיהוי בלבד. המדריך אינו מייצג את המוסדות או את צה״ל.</p>
-        <p>כל המסלולים באתר הם מסלולי עתודה, ומנוהלים על ידי <a href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%A2%D7%AA%D7%95%D7%93%D7%94-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA/" target="_blank" rel="noopener">מנט״א</a>. קווי הרקיע צוירו לפי תצלומים מוויקישיתוף.</p>
-      </footer>
+  <footer class="foot" id="foot">
+    <div class="sc-wrap foot__in">
+      <p><strong>הנתונים נכונים ל־16 בדצמבר 2026.</strong> האוניברסיטאות רשאיות לשנות את תוכניות הלימודים ותנאי הקבלה בכל עת. הנתונים הקובעים הם אלה שמפורסמים באתרי המוסדות ובחוברת העתודה האקדמית הטכנולוגית בצה״ל, ובכל מקרה של סתירה הם גוברים על האתר הזה.</p>
+      <p>DataCampus הוא מדריך עצמאי. הסמלים שייכים למוסדות ומוצגים לצורך זיהוי בלבד. המדריך אינו מייצג את המוסדות או את צה״ל. כל המסלולים באתר הם מסלולי עתודה, ומנוהלים על ידי <a href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%A2%D7%AA%D7%95%D7%93%D7%94-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA/" target="_blank" rel="noopener">מנט״א</a>. קווי הרקיע צוירו לפי תצלומים מוויקישיתוף.</p>
     </div>
-  </section>
+  </footer>
 
 </main>
 
@@ -308,16 +242,12 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
   <span class="rail__dot" id="railDot" aria-hidden="true"></span>
 </nav>
 
-<dialog id="dlg" aria-labelledby="dlgTitle">
-  <div class="dlg__top"><img id="dlgLogo" alt=""><strong id="dlgTitle"></strong><button class="dlg__close" onclick="dlg.close()" aria-label="סגירה"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-  <div class="dlg__body" id="dlgBody"></div>
-</dialog>
 
-<script src="sky.js?v=12"></script>
-<script src="brand.js?v=12"></script>
-<script src="data.js?v=12"></script>
-<script src="main.js?v=12"></script>
-<script src="scrollcraft.js?v=12"></script>
+<script src="sky.js?v=14"></script>
+<script src="brand.js?v=14"></script>
+<script src="data.js?v=14"></script>
+<script src="main.js?v=14"></script>
+<script src="scrollcraft.js?v=14"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
 </html>

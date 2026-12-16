@@ -1,5 +1,5 @@
 /* DataCampus: page-specific behaviour.
-   The route horizon (hero dock + persistent rail), the southbound stops, and the comparison. */
+   The route horizon (hero dock + persistent rail) and the southbound stops. */
 (function(){
 const $=s=>document.querySelector(s)
 const byId=Object.fromEntries(U.map(u=>[u.id,u]))
@@ -25,78 +25,32 @@ rail.insertAdjacentHTML('beforeend',ORDER.map((id,i)=>'<button class="rail__hit"
 const railSegs=[...rail.querySelectorAll('.seg')]
 
 /* hero stations: the five logos standing over their campuses */
-$('#stations').innerHTML=ORDER.map(id=>'<button class="station" data-go="'+id+'" aria-label="מעבר אל '+byId[id].name+'"><img src="'+BRAND[id].logo+'" alt=""></button>').join('')
+$('#stations').innerHTML=ORDER.map(id=>'<button class="station" data-go="'+id+'" aria-label="מעבר אל '+byId[id].name+'"><img src="'+BRAND[id].logo+'" alt=""><span class="nm">'+byId[id].short+'</span></button>').join('')
 const stations=[...document.querySelectorAll('.station')]
 
 /* ---------- act 2: the two ways ---------- */
 const pill=id=>'<li><button data-go="'+id+'"><img src="'+BRAND[id].logo+'" alt="">'+byId[id].name+'</button></li>'
-$('#wayEng').innerHTML='<h3>עתודה · תואר הנדסי</h3><span class="deg">B.Sc. · 4 שנים</span><p>ארבע שנים לתואר ראשון הנדסי בפקולטה להנדסה או למדעי הנתונים, עם פרויקטים ומעבדות.</p><ul>'+['technion','biu','bgu'].map(pill).join('')+'</ul>'
-$('#wayAtuda').innerHTML='<h3>עתודה · ראשון ושני</h3><span class="deg">B.Sc. + M.Sc. · 4 עד 4.5 שנים</span><p>שלוש שנים לתואר ראשון במדעי הנתונים ואחריהן תואר שני: שנה ללא תזה בחיפה ובאריאל, וכשנה וחצי עם מחקר בתוכנית אלונים בטכניון.</p><ul>'+['technion','haifa','ariel'].map(pill).join('')+'</ul>'
+$('#wayEng').innerHTML='<h3>עתודה · תואר הנדסי</h3><span class="deg">B.Sc. · 4 שנים</span><ul>'+['technion','biu','bgu'].map(pill).join('')+'</ul>'
+$('#wayAtuda').innerHTML='<h3>עתודה · ראשון ושני</h3><span class="deg">B.Sc. + M.Sc. · 4 עד 4.5 שנים</span><ul>'+['technion','haifa','ariel'].map(pill).join('')+'</ul>'
 
 /* ---------- act 3: the stops ---------- */
-const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>'
-const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5 9-10"/></svg>'
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 19 5 5m0 13V5h13"/></svg>'
 $('#track').innerHTML=ORDER.map(id=>{const u=byId[id],b=BRAND[id]
   return '<article class="stop" style="--c:'+b.draw+'" aria-label="'+u.name+'">'+
-  '<div class="stop__left"><div class="stop__id"><button class="stop__logo" data-open="'+id+'" aria-label="פרטים מלאים על '+u.name+'"><img src="'+b.logo+'" alt="סמל '+u.name+'"></button><div><h3>'+u.name+'</h3><span class="stop__city">'+u.city+' · '+u.subject+'</span></div></div>'+
-  '<dl class="stop__facts"><dt>מסלול</dt><dd>'+u.type+'</dd><dt>תארים</dt><dd><bdi>'+u.degrees+'</bdi></dd><dt>משך</dt><dd>'+u.years+'</dd><dt>היקף</dt><dd>'+u.credits+'</dd></dl>'+
-  '<p class="stop__desc">'+u.desc+'</p>'+
-  '<div class="stop__acts"><button class="btn" data-open="'+id+'">פרטים מלאים</button><button class="btn add" data-add="'+id+'" aria-pressed="false"></button></div></div>'+
+  '<div class="stop__left"><div class="stop__id"><div class="stop__logo"><img src="'+b.logo+'" alt="סמל '+u.name+'"></div><div><h3>'+u.name+'</h3><span class="stop__city">'+u.city+' · '+u.subject+'</span></div></div>'+
+  '<span class="stop__tag">'+u.type+'</span>'+
+  '<ul class="stop__links">'+u.links.map(([t,h])=>'<li><a href="'+h+'" target="_blank" rel="noopener">'+t+arrow+'</a></li>').join('')+'</ul></div>'+
   '<div class="stop__draw" aria-hidden="true">'+SKY[id]+'</div></article>'}).join('')
-$('#track').insertAdjacentHTML('beforebegin','<nav class="pager" aria-label="מעבר בין הקמפוסים">'+ORDER.map(id=>'<button data-go="'+id+'" style="--c:'+BRAND[id].draw+'" aria-label="'+byId[id].name+'"><img src="'+BRAND[id].logo+'" alt=""></button>').join('')+'</nav>')
+$('#track').insertAdjacentHTML('beforebegin','<nav class="pager" aria-label="מעבר בין הקמפוסים">'+ORDER.map(id=>'<button data-go="'+id+'" style="--c:'+BRAND[id].draw+'" aria-label="'+byId[id].name+'"><span class="lg"><img src="'+BRAND[id].logo+'" alt=""></span><span class="nm">'+byId[id].short+'</span></button>').join('')+'</nav>')
 const pagerBtns=[...document.querySelectorAll('.pager button')]
 document.querySelectorAll('.stop__draw path,.stop__draw ellipse').forEach(p=>p.setAttribute('pathLength','1'))
 const stops=[...document.querySelectorAll('.stop')],drawn=stops.map(()=>reduce?1:0)
 stops.forEach((s,i)=>s.style.setProperty('--d',drawn[i]))
 
-/* ---------- act 4: compare ---------- */
-let sel=['technion','haifa'],topic=0
-const TOPICS=[
- ['בקצרה',[['city','עיר'],['subject','תחום'],['type','מסלול'],['degrees','תארים'],['years','משך'],['credits','נקודות זכות']]],
- ['מה לומדים',[['faculty','פקולטה'],['structure','מבנה'],['list','נושאים']]],
- ['קבלה וקישורים',[['admission','תנאי קבלה'],['links','מסמכים וקישורים']]]]
-function val(u,k){
-  if(k==='list')return '<ul>'+u.list.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
-  if(k==='links')return u.links.map(([t,h])=>'<a href="'+h+'" target="_blank" rel="noopener">'+t+'</a>').join('')
-  if(k==='degrees')return '<bdi>'+u.degrees+'</bdi>'
-  return u[k]}
-function renderPicks(){
-  $('#picks').innerHTML=ORDER.map(id=>'<button class="pick" style="--c:'+BRAND[id].draw+'" data-pick="'+id+'" aria-pressed="'+sel.includes(id)+'"><img src="'+BRAND[id].logo+'" alt="">'+byId[id].name+'</button>').join('')
-  document.querySelectorAll('[data-add]').forEach(b=>{const on=sel.includes(b.dataset.add);b.setAttribute('aria-pressed',on);b.innerHTML=(on?tick+'בהשוואה':plus+'להשוואה')})}
-function renderTopics(){
-  $('#topics').innerHTML=TOPICS.map(([t],i)=>'<button class="topic" role="tab" aria-selected="'+(i===topic)+'" data-topic="'+i+'">'+t+'</button>').join('')}
-function renderTable(){
-  const us=ORDER.filter(id=>sel.includes(id)).map(id=>byId[id])
-  if(!us.length){$('#table').innerHTML='<p class="empty">בחרו מוסד אחד לפחות.</p>';return}
-  let h='<div class="table" style="--n:'+us.length+'"><div class="corner"></div>'+us.map(u=>'<div class="th" style="--c:'+BRAND[u.id].draw+'"><button data-go="'+u.id+'" title="מעבר אל '+u.name+'"><img src="'+BRAND[u.id].logo+'" alt="">'+u.name+'</button></div>').join('')
-  TOPICS[topic][1].forEach(([k,l],r)=>{h+='<div class="rh">'+l+'</div>'+us.map((u,c)=>'<div class="cell-in" style="--c:'+BRAND[u.id].draw+';animation-delay:'+(r*30+c*40)+'ms">'+val(u,k)+'</div>').join('')})
-  h+='</div>'
-  if(topic===0&&sel.includes('ariel'))h+='<p class="note">* באריאל מוצגים נתוני עדכון העתודה. בגיליון תשפ״ו מופיעות 116 נק״ז לתואר הראשון. שיטות הניקוד שונות בין המוסדות, ולכן מספר הנקודות לבדו אינו מדד לעומס.</p>'
-  $('#table').innerHTML=h}
-function toggle(id){
-  if(sel.includes(id))sel=sel.filter(x=>x!==id)
-  else{sel.push(id);if(sel.length>3)sel.shift()}
-  renderPicks();renderTable()}
-renderPicks();renderTopics();renderTable()
-
-/* ---------- details dialog ---------- */
-const DISCLAIMER='הנתונים נכונים ל־16 בדצמבר 2026. האוניברסיטאות רשאיות לשנות את תוכניות הלימודים, היקף הנקודות ותנאי הקבלה בכל עת, ובכל מקרה של סתירה, מה שכתוב באתר האוניברסיטה הוא הקובע.'
-const dlg=$('#dlg');window.dlg=dlg
-const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 19 5 5m0 13V5h13"/></svg>'
-function openDetails(id){const u=byId[id],b=BRAND[id]
-  $('#dlgLogo').src=b.logo;$('#dlgLogo').dataset.go=id;$('#dlgTitle').textContent=u.name+' · '+u.city
-  const body=$('#dlgBody');body.style.setProperty('--c',b.draw)
-  body.innerHTML='<h2>'+u.subject+'</h2><p>'+u.desc+'</p><h4>מה לומדים</h4><ul>'+u.list.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>לפני ההרשמה</h4><p>'+u.note+'</p><h4>מסמכים וקישורים</h4>'+u.links.map(([t,h])=>'<a class="dlg__link" href="'+h+'" target="_blank" rel="noopener">'+t+arrow+'</a>').join('')+'<p class="dlg__note">'+DISCLAIMER+'</p>'
-  dlg.showModal();dlg.scrollTop=0}
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
-
+/* ---------- logos jump to their campus ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-open],[data-add],[data-pick],[data-topic],.rail__hit');if(!t)return
-  if(t.dataset.go){if(dlg.open)dlg.close();goStop(ORDER.indexOf(t.dataset.go))}
-  else if(t.dataset.open)openDetails(t.dataset.open)
-  else if(t.dataset.add)toggle(t.dataset.add)
-  else if(t.dataset.pick)toggle(t.dataset.pick)
-  else if(t.dataset.topic){topic=+t.dataset.topic;renderTopics();renderTable()}
+  const t=e.target.closest('[data-go],.rail__hit');if(!t)return
+  if(t.dataset.go)goStop(ORDER.indexOf(t.dataset.go))
   else goStop(+t.dataset.i)})
 
 /* ---------- scroll choreography ---------- */
@@ -133,7 +87,7 @@ function frame(){
     if(phone){
       const s=2.2,w=bw*s,h=bh*s,g=Math.max(14,vw*.04),row=[0,0,1,1,2][i]
       const x=i===4?(vw-w)/2:(i%2===0?vw-g-w:g)
-      const yb=Math.max(vh*.52,400)+row*(h+58)
+      const yb=Math.max(vh*.5,380)+row*(h+76)
       return {x,y:yb-h,s,o:1}}
     const back=i%2===1,s=back?1.12:1.48,w=bw*s,h=bh*s
     const cx=vw-(i+.5)*bw,yb=vh*(back?.79:.85)
@@ -196,14 +150,13 @@ function placeMarks(){
 addEventListener('load',placeMarks);addEventListener('resize',placeMarks);setTimeout(placeMarks,60)
 /* wheel and trackpad: any movement is one step; the rest of that gesture (trackpad momentum) is absorbed */
 const snapYs=()=>{const ys=[...document.querySelectorAll('.snap-mark')].map(m=>m.getBoundingClientRect().top+scrollY)
-  ys.push($('.ways').getBoundingClientRect().top+scrollY,$('#compare').getBoundingClientRect().top+scrollY)
+  ys.push($('.ways').getBoundingClientRect().top+scrollY,document.documentElement.scrollHeight-innerHeight)
   return [...new Set(ys.map(Math.round))].sort((a,b)=>a-b)}
 let wheelLock=false,quiet=0,target=null
 function release(){clearTimeout(quiet);quiet=setTimeout(()=>{if(target===null||Math.abs(scrollY-target)<3){wheelLock=false;target=null}else release()},170)}
 addEventListener('wheel',e=>{
-  if(reduce||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||dlg.open)return
-  const ys=snapYs(),cmp=ys[ys.length-1],y=scrollY,down=e.deltaY>0
-  if(y>cmp+3||(down&&y>=cmp-3))return            /* inside the comparison: free reading */
+  if(reduce||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return
+  const ys=snapYs(),y=scrollY,down=e.deltaY>0
   e.preventDefault()
   if(wheelLock){release();return}
   if(Math.abs(e.deltaY)<2)return
@@ -217,13 +170,12 @@ addEventListener('wheel',e=>{
 let tY=null,tX=0,tStart=0
 addEventListener('touchstart',e=>{if(e.touches.length===1){tY=e.touches[0].clientY;tX=e.touches[0].clientX;tStart=scrollY}},{passive:true})
 addEventListener('touchend',e=>{
-  if(reduce||tY===null||dlg.open)return
+  if(reduce||tY===null)return
   const ct=e.changedTouches[0],dy=tY-(ct?ct.clientY:tY),dx=tX-(ct?ct.clientX:tX);tY=null
   if(Math.abs(dy)<36||Math.abs(dx)>Math.abs(dy))return
   let last=scrollY,t=setInterval(()=>{if(Math.abs(scrollY-last)>.5){last=scrollY;return}clearInterval(t)
     if(Math.abs(scrollY-tStart)>3)return              /* the browser already moved a step */
-    const ys=snapYs(),cmp=ys[ys.length-1],y=scrollY,down=dy>0
-    if(y>cmp+3||(down&&y>=cmp-3))return
+    const ys=snapYs(),y=scrollY,down=dy>0
     const next=down?ys.find(v=>v>y+3):[...ys].reverse().find(v=>v<y-3)
     if(next!==undefined)scrollTo({top:next,behavior:'smooth'})},90)
 },{passive:true})
