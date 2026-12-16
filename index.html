@@ -7,7 +7,7 @@
 <meta name="description" content="חמש תוכניות לתואר בהנדסה ובמדעי הנתונים בישראל, מהטכניון ועד בן־גוריון, כולל מסלולי עתודה והשוואה ביניהן.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F1720'/><path d='M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3' fill='none' stroke='%23ECEEF0' stroke-width='2'/></svg>">
 <link rel="preload" href="rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="scrollcraft.css?v=4">
+<link rel="stylesheet" href="scrollcraft.css?v=5">
 <style>
 @font-face{font-family:Rubik;src:url(rubik-hebrew.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(rubik-latin.woff2) format("woff2");font-weight:300 900}
@@ -48,7 +48,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .hero__copy h1 em{font-style:normal;color:var(--sc-accent)}
 .hero__copy p{margin:var(--sc-5) 0 0;max-width:34ch;font-size:var(--sc-t-lg);line-height:1.5;color:var(--sc-ink-soft)}
 .hero__beat{position:absolute;inset-inline-end:var(--sc-gutter);bottom:calc(var(--rail-h) + 9vh);margin:0;max-width:16ch;font-size:var(--sc-t-2xl);font-weight:700;letter-spacing:-.03em;line-height:1.05;text-align:left;z-index:2}
-.hz-mid{position:absolute;right:0;bottom:0;width:100vw;transform-origin:100% 100%;z-index:3;will-change:transform,filter}
+.hz-mid{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hseg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter,opacity}
+.hseg svg{display:block;width:100%;height:auto;overflow:visible}
+.hseg.back{z-index:-1}
 .hz-fore{position:absolute;inset:0;z-index:4;pointer-events:none}
 .station{position:absolute;width:clamp(46px,4.6vw,72px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 10px 24px -8px rgb(15 23 32/.35),0 0 0 1px var(--sc-hairline);display:grid;place-items:center;will-change:transform,opacity}
 .station img{width:66%;height:66%;object-fit:contain}
@@ -57,7 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 /* the horizon drawing (hero and rail share it) */
 .horizon svg{display:block;width:100%;height:auto;overflow:visible}
 .horizon .seg{transition:opacity .4s var(--ease),filter .4s var(--ease)}
-.hz-mid .horizon path[fill]{fill:color-mix(in oklab,currentColor 12%,var(--sc-canvas));fill-opacity:1}
+.hz-mid path[fill]{fill:color-mix(in oklab,currentColor 12%,var(--sc-canvas));fill-opacity:1}
 .horizon .route{stroke:var(--sc-ink);stroke-width:.6;stroke-dasharray:3 3;opacity:.5}
 
 /* ------------------------------------------------------------- persistent route rail (signature) */
@@ -166,6 +169,7 @@ dialog[open]{animation:dlg .26s var(--ease)}
   .hero__beat{inset-inline:var(--sc-gutter);bottom:calc(var(--rail-h) + 14vh);font-size:1.9rem;text-align:right}
   .hero__copy h1{font-size:clamp(2.6rem,12vw,3.6rem)}
   .hero__copy p{font-size:1rem;max-width:30ch}
+  .station{width:38px}
   .hz-far{height:34vh;bottom:16vh}
   .ways__grid{grid-template-columns:1fr}
   .stop{width:84vw;grid-template-columns:1fr;grid-template-rows:auto auto;gap:var(--sc-4)}
@@ -188,8 +192,6 @@ dialog[open]{animation:dlg .26s var(--ease)}
   .stop{width:auto;margin-bottom:48px}
   .stops__head{position:static;margin:0 var(--sc-gutter) 32px}
   .stop__draw{--d:1}
-  .hz-mid{transform:scale(1.4) translateY(-14vh)!important}
-  .hz-fore{display:none}
   .hero__stage{position:relative;height:100svh}
   .hero__beat{display:none}
 }
@@ -217,7 +219,7 @@ dialog[open]{animation:dlg .26s var(--ease)}
         <p>חמש תוכניות לתואר בהנדסה ובמדעי הנתונים, מסלולים רגילים ומסלולי עתודה.</p>
       </div>
       <p class="hero__beat" data-sc-cue="0.55">חמישה מוסדות. מהטכניון בצפון עד בן־גוריון בדרום.</p>
-      <div class="hz-mid" aria-hidden="true"><div class="horizon" id="heroHorizon"></div></div>
+      <div class="hz-mid" id="heroHorizon" aria-hidden="true"></div>
       <div class="hz-fore" id="stations" aria-hidden="true"></div>
     </div>
   </section>
@@ -268,11 +270,11 @@ dialog[open]{animation:dlg .26s var(--ease)}
   <div class="dlg__body" id="dlgBody"></div>
 </dialog>
 
-<script src="sky.js?v=4"></script>
-<script src="brand.js?v=4"></script>
-<script src="data.js?v=4"></script>
-<script src="main.js?v=4"></script>
-<script src="scrollcraft.js?v=4"></script>
+<script src="sky.js?v=5"></script>
+<script src="brand.js?v=5"></script>
+<script src="data.js?v=5"></script>
+<script src="main.js?v=5"></script>
+<script src="scrollcraft.js?v=5"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
 </html>

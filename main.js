@@ -12,7 +12,9 @@ function horizon(){
   return '<svg viewBox="0 0 1000 66" preserveAspectRatio="xMidYMax meet">'+ORDER.map((id,i)=>
     '<g class="seg" data-i="'+i+'" style="color:'+BRAND[id].draw+'"><svg x="'+(800-200*i)+'" y="0" width="200" height="60" viewBox="0 0 200 60" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">'+inner(id)+'</svg></g>').join('')+
     '<path class="route" d="M0 62.5H1000"/></svg>'}
-$('#heroHorizon').innerHTML=horizon()
+/* hero: the same five campuses as separate pieces, so each can start where it is best seen and fly to its rail slot */
+$('#heroHorizon').innerHTML=ORDER.map((id,i)=>'<div class="hseg'+(i%2?' back':'')+'" style="color:'+BRAND[id].draw+'"><svg viewBox="0 0 200 66" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">'+inner(id)+'<path class="route" d="M0 62.5H200" stroke="#0F1720" stroke-width=".6" stroke-dasharray="3 3" opacity=".5"/></svg></div>').join('')
+const hsegs=[...document.querySelectorAll('.hseg')]
 $('#railHorizon').innerHTML=horizon()
 
 /* rail hit targets */
@@ -93,7 +95,7 @@ document.addEventListener('click',e=>{
   else goStop(+t.dataset.i)})
 
 /* ---------- scroll choreography ---------- */
-const hero=$('.hero'),far=$('.hz-far'),mid=$('.hz-mid'),stopsSec=$('#stops'),track=$('#track'),dot=$('#railDot')
+const hero=$('.hero'),far=$('.hz-far'),stopsSec=$('#stops'),track=$('#track'),dot=$('#railDot')
 if(reduce){hero.querySelectorAll('[data-sc-cue]').forEach(n=>n.removeAttribute('data-sc-cue'));hero.removeAttribute('data-sc-act');stopsSec.removeAttribute('data-sc-act');hero.querySelector('[data-sc-stage]').style.height='100svh'}
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2
@@ -108,23 +110,33 @@ function frame(){
   ticking=false
   const vw=innerWidth,vh=innerHeight,phone=vw<760
   /* hero: the big horizon pushes in, then shrinks and docks into the rail */
-  const hp=reduce?1:pinP(hero),e=ease(clamp((hp-.12)/.8))
+  const hp=reduce?0:pinP(hero)
+  const bw=vw/5,bh=bw*.33
+  /* where each campus starts on the first screen: desktop one deep row, phone three rows north to south */
+  function start(i){
+    if(phone){
+      const s=2.2,w=bw*s,h=bh*s,g=Math.max(14,vw*.04),row=[0,0,1,1,2][i]
+      const x=i===4?(vw-w)/2:(i%2===0?vw-g-w:g)
+      const yb=Math.max(vh*.52,400)+row*(h+58)
+      return {x,y:yb-h,s,o:1}}
+    const back=i%2===1,s=back?1.12:1.48,w=bw*s,h=bh*s
+    const cx=vw-(i+.5)*bw,yb=vh*(back?.79:.85)
+    return {x:Math.min(Math.max(cx-w/2,vw*.012),vw*.988-w),y:yb-h,s,o:back?.82:1}}
+  hsegs.forEach((g,i)=>{
+    const a=start(i),ei=reduce?0:ease(clamp((hp-.12-i*.035)/.7))
+    const x=lerp(a.x,vw-(i+1)*bw,ei),y=lerp(a.y,vh-2-bh,ei),s=lerp(a.s,1,ei)
+    g.style.width=bw+'px'
+    g.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(4)+')'
+    g.style.filter='grayscale('+ei.toFixed(3)+')'
+    g.style.opacity=hp>.985?0:lerp(a.o,.32,ei).toFixed(3)
+    const st=stations[i],stalk=phone?22:40,disc=phone?38:Math.min(72,Math.max(46,vw*.046))
+    st.style.left='0px';st.style.top='0px';st.style.setProperty('--stalk',stalk+'px')
+    st.style.transform='translate3d('+(x+bw*s*.5).toFixed(1)+'px,'+(y-stalk-disc/2-ei*vh*.3).toFixed(1)+'px,0) translate(-50%,-50%)'
+    st.style.opacity=clamp(1-ei*1.6).toFixed(3)})
+  const e=reduce?0:ease(clamp((hp-.12)/.8))
   if(!reduce){
-    const s0=phone?2.9:2.15,b0=vh*(phone?.2:.15)
-    const s=lerp(s0,1,e),ty=-lerp(b0,2,e)
-    mid.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0) scale('+s.toFixed(4)+')'
-    mid.style.filter='grayscale('+e.toFixed(3)+')'
-    mid.style.opacity=hp>.985?0:(1-e*.6).toFixed(3)
     far.style.transform='translate3d(0,'+(-hp*vh*.05).toFixed(1)+'px,0)'
     far.style.opacity=(1-e*.75).toFixed(3)
-    const hh=vw*.066*s
-    stations.forEach((st,i)=>{
-      const x=vw-(100+200*i)/1000*vw*s
-      const top=vh+ty-hh*.95-(phone?54:74)-e*vh*.32
-      st.style.transform='translate3d('+x.toFixed(1)+'px,'+top.toFixed(1)+'px,0) translate(-50%,-50%)'
-      st.style.left='0px';st.style.top='0px'
-      st.style.opacity=clamp(1-e*1.6).toFixed(3)
-      st.style.setProperty('--stalk',(phone?28:44)+'px')})
   }
   /* the rail appears once the hero horizon has docked */
   rail.classList.toggle('on',reduce||hp>.985)
