@@ -7,7 +7,7 @@
 <meta name="description" content="חמישה מסלולי עתודה ללימודי דאטה סיינס ובינה מלאכותית, מהטכניון ועד בן־גוריון: מה מייחד כל מסלול, וקישורים לאתר ולסילבוס.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F1720'/><path d='M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3' fill='none' stroke='%23ECEEF0' stroke-width='2'/></svg>">
 <link rel="preload" href="rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="scrollcraft.css?v=15">
+<link rel="stylesheet" href="scrollcraft.css?v=17">
 <style>
 @font-face{font-family:Rubik;src:url(rubik-hebrew.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(rubik-latin.woff2) format("woff2");font-weight:300 900}
@@ -28,15 +28,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sc-accent);outline-
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
 
 /* ------------------------------------------------------------- top bar */
-.bar{position:fixed;inset-inline:0;top:0;z-index:30;display:flex;align-items:center;gap:var(--sc-5);padding:14px var(--sc-gutter);pointer-events:none}
+.bar{position:fixed;inset-inline:0;top:0;z-index:30;display:flex;align-items:center;gap:var(--sc-5);height:76px;padding:0 var(--sc-gutter);pointer-events:none}
 .bar>*{pointer-events:auto}
 .bar::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in oklab,var(--sc-canvas) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--sc-hairline);opacity:var(--bar-bg,0);transition:opacity .2s}
 .bar.solid{--bar-bg:1}
-.mark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.03em;font-size:1.15rem;direction:ltr;color:var(--sc-ink);text-decoration:none}
-.mark svg{width:26px;height:26px}
 .bar__end{margin-inline-start:auto;display:flex;align-items:center;gap:var(--sc-4)}
-.manta{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--sc-ink);font-size:.86rem;font-weight:500;padding:4px 12px 4px 4px;border-radius:40px;background:color-mix(in oklab,var(--sc-surface) 88%,transparent);box-shadow:0 0 0 1px var(--sc-hairline);backdrop-filter:blur(6px)}
-.manta img{width:30px;height:30px}
+.manta{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--sc-ink);font-size:1rem;font-weight:500;padding:6px 18px 6px 6px;border-radius:40px;background:color-mix(in oklab,var(--sc-surface) 88%,transparent);box-shadow:0 0 0 1px var(--sc-hairline);backdrop-filter:blur(6px)}
+.manta img{width:44px;height:44px;border-radius:50%;background:#fff;padding:4px;box-sizing:border-box;flex:none}
 .bar .manta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 @media(hover:hover) and (pointer:fine){.manta:hover{box-shadow:0 0 0 1px var(--sc-hairline-strong)}}
 
@@ -45,8 +43,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .hz-far{position:absolute;inset-inline:0;bottom:12vh;width:100%;height:46vh;color:#D9DEE3;will-change:transform}
 .hz-far path{fill:currentColor}
 .hero__copy{position:absolute;inset-inline-start:var(--sc-gutter);top:clamp(96px,17vh,190px);max-width:92vw;z-index:2}
-.hero__copy h1{font-size:clamp(3rem,1.2rem + 6.2vw,7.4rem);line-height:.98;margin:0;text-wrap:balance}
-.hero__copy h1 em{font-style:normal;color:var(--sc-accent)}
+.hero__copy h1{font-size:clamp(2.8rem,1.2rem + 5.4vw,6.6rem);font-weight:600;line-height:1.08;letter-spacing:-.028em;color:#14233F;margin:0;text-wrap:balance}
+.hero__copy h1 em{font-style:normal;color:#3462C9}
 .hero__copy p{margin:var(--sc-5) 0 0;max-width:46ch;font-size:var(--sc-t-lg);line-height:1.5;color:var(--sc-ink-soft)}
 .hero__tag{position:absolute;inset-inline-start:var(--sc-gutter);bottom:clamp(14px,3.2vh,36px);margin:0;z-index:4;font-size:clamp(1.05rem,.8rem + .9vw,1.6rem);font-weight:700;letter-spacing:-.02em;color:var(--sc-ink)}
 .hz-mid{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -161,10 +159,10 @@ button.station{padding:0;cursor:pointer;border:0}
   .way li{padding:7px 14px 7px 7px}
   .rail__hit span{display:none}
   .bar .manta{padding:4px}
+  .bar .manta img{width:46px;height:46px}
   .bar .manta span{display:none}
-  .bar .mark{font-size:.95rem}
   .hero__copy{top:92px;max-width:92vw}
-  .hero__copy h1{font-size:clamp(2rem,9.6vw,3rem)}
+  .hero__copy h1{font-size:clamp(2.1rem,9.4vw,3rem);line-height:1.1}
   .hero__copy p{font-size:1rem;max-width:30ch}
   .hero__src{font-size:.78rem}
   .hero__atuda{display:none}
@@ -192,8 +190,7 @@ button.station{padding:0;cursor:pointer;border:0}
 <span data-sc-progress></span>
 
 <header class="bar">
-  <a class="manta" href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%A2%D7%AA%D7%95%D7%93%D7%94-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA/" target="_blank" rel="noopener" title="מנט״א · המנהלת לכוח אדם טכנולוגי אקדמי"><img src="logos/atuda-star.png" alt="סמל העתודה האקדמית" width="30" height="29"><span>מנט״א</span></a>
-  <a class="mark" href="#top" aria-label="DataCampus, לראש העמוד"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F1720"/><path d="M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3" fill="none" stroke="#ECEEF0" stroke-width="2" stroke-linejoin="round"/></svg>DataCampus</a>
+  <a class="manta" href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%A2%D7%AA%D7%95%D7%93%D7%94-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA/" target="_blank" rel="noopener" title="מנט״א · המנהלת לכוח אדם טכנולוגי אקדמי"><img src="logos/atuda-star.png" alt="סמל העתודה האקדמית" width="44" height="43"><span>מנט״א</span></a>
 </header>
 
 <main id="top">
@@ -246,11 +243,11 @@ button.station{padding:0;cursor:pointer;border:0}
 </nav>
 
 
-<script src="sky.js?v=15"></script>
-<script src="brand.js?v=15"></script>
-<script src="data.js?v=15"></script>
-<script src="main.js?v=15"></script>
-<script src="scrollcraft.js?v=15"></script>
+<script src="sky.js?v=17"></script>
+<script src="brand.js?v=17"></script>
+<script src="data.js?v=17"></script>
+<script src="main.js?v=17"></script>
+<script src="scrollcraft.js?v=17"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
 </html>
