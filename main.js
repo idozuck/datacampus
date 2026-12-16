@@ -182,6 +182,8 @@ const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);track.addEventListener('scroll',req,{passive:true})
 /* desktop: drag the stops with the mouse; the release lands on the next or previous stop */
 let drag=null,swallow=0
+/* a press on a link would otherwise start the browser's own link drag and cancel ours */
+stopsSec.addEventListener('dragstart',e=>e.preventDefault())
 stopsSec.addEventListener('pointerdown',e=>{
   if(reduce||swipe||e.pointerType!=='mouse'||e.button!==0)return
   drag={x:e.clientX,last:e.clientX,lt:e.timeStamp,v:0,moved:false}})
@@ -191,7 +193,7 @@ addEventListener('pointermove',e=>{
   const dx=e.clientX-drag.last,dt=Math.max(1,e.timeStamp-drag.lt)
   drag.v=.8*drag.v+.2*dx/dt;drag.last=e.clientX;drag.lt=e.timeStamp
   const H=stopsSec.offsetHeight-innerHeight,over=Math.max(1,track.scrollWidth-innerWidth)
-  scrollTo({top:scrollY-dx*H/over,behavior:'instant'})})
+  scrollTo({top:scrollY+dx*H/over,behavior:'instant'})})
 function endDrag(){
   if(!drag)return
   const d=drag;drag=null
@@ -200,8 +202,8 @@ function endDrag(){
   swallow=performance.now()
   const pos=pinP(stopsSec)*(N-1)
   let t=Math.round(pos)
-  if(d.v<-.3)t=Math.floor(pos+.01)+1      /* a quick drag to the left goes on */
-  else if(d.v>.3)t=Math.ceil(pos-.01)-1   /* a quick drag to the right goes back */
+  if(d.v>.3)t=Math.floor(pos+.01)+1       /* a quick drag to the right (the stops slide right) goes on */
+  else if(d.v<-.3)t=Math.ceil(pos-.01)-1  /* a quick drag to the left goes back */
   goStop(clamp(t,0,N-1))}
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag)
 /* a drag must not also count as a click on a link or card */
