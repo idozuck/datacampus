@@ -85,9 +85,9 @@ function frame(){
   /* where each campus starts on the first screen: desktop one deep row, phone three rows north to south */
   function start(i){
     if(phone){
-      const s=2.2,w=bw*s,h=bh*s,g=Math.max(14,vw*.04),row=[0,0,1,1,2][i]
+      const tier=vh<720?0:vh<760?1:2,k=[1.3,1.8,2.2][tier],gap=[80,96,118][tier],s=k,w=bw*s,h=bh*s,g=Math.max(14,vw*.04),row=[0,0,1,1,2][i]
       const x=i===4?(vw-w)/2:(i%2===0?vw-g-w:g)
-      const yb=Math.max(vh*.5,380)+row*(h+76)
+      const yb=(tier===0?vh*.545:Math.max(vh*.5,380))+row*(h+gap)
       return {x,y:yb-h,s,o:1}}
     const back=i%2===1,s=back?1.12:1.48,w=bw*s,h=bh*s
     const cx=vw-(i+.5)*bw,yb=vh*(back?.79:.85)
