@@ -51,7 +51,7 @@ const panel=document.querySelector('dialog'),content=document.querySelector('#co
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 19 5 5m0 13V5h13"/></svg>'
 const check='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>'
 
-grid.innerHTML=U.map((u,i)=>{const b=BRAND[u.id];return '<button class="uni" style="--light:'+b.light+';--dark:'+b.color+'" onclick="show('+i+')"><span class="tile"><img class="logo" src="'+b.logo+'" alt="סמל '+u.name+'"></span><span class="skyline" aria-hidden="true">'+SKY[u.id]+'</span><strong>'+u.name+'</strong><small>'+u.type+'</small></button>'}).join('')
+grid.innerHTML=U.map((u,i)=>{const b=BRAND[u.id];return '<button class="uni" style="--light:'+b.light+';--dark:'+b.color+'" onclick="show('+i+')"><span class="tile"><img class="logo" src="'+b.logo+'" alt="סמל '+u.name+'"><span class="skyline" aria-hidden="true">'+SKY[u.id]+'</span></span><strong>'+u.name+'</strong><small>'+u.type+'</small></button>'}).join('')
 
 let cmpUnis=new Set(U.map(u=>u.id)),cmpParams=new Set(DEFAULT_PARAMS)
 function cell(u,key){
