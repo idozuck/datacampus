@@ -7,7 +7,7 @@
 <meta name="description" content="חמישה מסלולי עתודה ללימודי דאטה סיינס ובינה מלאכותית, מהטכניון ועד בן־גוריון: מה מייחד כל מסלול, וקישורים לאתר ולסילבוס.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F1720'/><path d='M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3' fill='none' stroke='%23ECEEF0' stroke-width='2'/></svg>">
 <link rel="preload" href="rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="scrollcraft.css?v=14">
+<link rel="stylesheet" href="scrollcraft.css?v=15">
 <style>
 @font-face{font-family:Rubik;src:url(rubik-hebrew.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(rubik-latin.woff2) format("woff2");font-weight:300 900}
@@ -118,6 +118,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .foot strong{color:var(--sc-ink);font-weight:600}
 .foot a{color:var(--sc-ink);text-underline-offset:3px}
 /* the source note on the landing screen */
+.hero__atuda{position:absolute;inset-inline-end:var(--sc-gutter);top:clamp(96px,17vh,180px);width:clamp(96px,9.5vw,150px);height:auto;z-index:2}
 .hero__src{position:absolute;inset-inline-start:var(--sc-gutter);bottom:clamp(18px,4.5vh,44px);margin:0;max-width:min(64ch,calc(100vw - 2*var(--sc-gutter)));z-index:5;font-size:.86rem;line-height:1.6;color:var(--sc-ink-soft)}
 .hero__src a{color:var(--sc-ink);text-underline-offset:3px}
 
@@ -166,6 +167,7 @@ button.station{padding:0;cursor:pointer;border:0}
   .hero__copy h1{font-size:clamp(2rem,9.6vw,3rem)}
   .hero__copy p{font-size:1rem;max-width:30ch}
   .hero__src{font-size:.78rem}
+  .hero__atuda{display:none}
   .station{width:38px}
   .station .nm{bottom:calc(100% + 5px);font-size:.68rem}
   .hz-far{height:34vh;bottom:16vh}
@@ -190,7 +192,7 @@ button.station{padding:0;cursor:pointer;border:0}
 <span data-sc-progress></span>
 
 <header class="bar">
-  <a class="manta" href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%A2%D7%AA%D7%95%D7%93%D7%94-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA/" target="_blank" rel="noopener" title="מנט״א · המנהלת לכוח אדם טכנולוגי אקדמי"><img src="logos/manta.png" alt="סמל מנט״א" width="30" height="30"><span>מנט״א</span></a>
+  <a class="manta" href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%A2%D7%AA%D7%95%D7%93%D7%94-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA/" target="_blank" rel="noopener" title="מנט״א · המנהלת לכוח אדם טכנולוגי אקדמי"><img src="logos/atuda-star.png" alt="סמל העתודה האקדמית" width="30" height="29"><span>מנט״א</span></a>
   <a class="mark" href="#top" aria-label="DataCampus, לראש העמוד"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F1720"/><path d="M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3" fill="none" stroke="#ECEEF0" stroke-width="2" stroke-linejoin="round"/></svg>DataCampus</a>
 </header>
 
@@ -204,6 +206,7 @@ button.station{padding:0;cursor:pointer;border:0}
         <h1>לימודי דאטה סיינס<br><em>ובינה מלאכותית</em></h1>
         <p>חמישה מסלולי עתודה, מהטכניון בצפון ועד <span style="white-space:nowrap">בן־גוריון</span> בדרום.</p>
       </div>
+      <img class="hero__atuda" data-sc-cue="0 0.5 0" src="logos/atuda.png" alt="העתודה האקדמית: הנוסחה שלך להצלחה" width="150" height="225">
       <div class="hz-mid" id="heroHorizon" aria-hidden="true"></div>
       <div class="hz-fore" id="stations" aria-hidden="true"></div>
       <p class="hero__src" data-sc-cue="0 0.5 0">הנתונים הקובעים הם אלה שמפורסמים באתרי המוסדות ובחוברת <a href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%A2%D7%AA%D7%95%D7%93%D7%94-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA/" target="_blank" rel="noopener">העתודה האקדמית הטכנולוגית בצה״ל</a>.</p>
@@ -243,11 +246,11 @@ button.station{padding:0;cursor:pointer;border:0}
 </nav>
 
 
-<script src="sky.js?v=14"></script>
-<script src="brand.js?v=14"></script>
-<script src="data.js?v=14"></script>
-<script src="main.js?v=14"></script>
-<script src="scrollcraft.js?v=14"></script>
+<script src="sky.js?v=15"></script>
+<script src="brand.js?v=15"></script>
+<script src="data.js?v=15"></script>
+<script src="main.js?v=15"></script>
+<script src="scrollcraft.js?v=15"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
 </html>
