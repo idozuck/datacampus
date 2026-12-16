@@ -30,8 +30,8 @@ const stations=[...document.querySelectorAll('.station')]
 
 /* ---------- act 2: the two ways ---------- */
 const pill=id=>'<li><button data-go="'+id+'"><img src="'+BRAND[id].logo+'" alt="">'+byId[id].name+'</button></li>'
-$('#wayEng').innerHTML='<h3>עתודה · תואר הנדסי</h3><span class="deg">B.Sc. · 4 שנים</span><ul>'+['technion','biu','bgu'].map(pill).join('')+'</ul>'
-$('#wayAtuda').innerHTML='<h3>עתודה · ראשון ושני</h3><span class="deg">B.Sc. + M.Sc. · 4 עד 4.5 שנים</span><ul>'+['technion','haifa','ariel'].map(pill).join('')+'</ul>'
+$('#wayEng').innerHTML='<h3>עתודה · תואר ראשון</h3><span class="deg">B.Sc. · 4 שנים</span><ul>'+['technion','biu','bgu'].map(pill).join('')+'</ul>'
+$('#wayAtuda').innerHTML='<h3>עתודה · תואר ראשון ושני</h3><span class="deg">B.Sc. + M.Sc. · 4 עד 4.5 שנים</span><ul>'+['technion','haifa','ariel'].map(pill).join('')+'</ul>'
 
 /* ---------- act 3: the stops ---------- */
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 19 5 5m0 13V5h13"/></svg>'
