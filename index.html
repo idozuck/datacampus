@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 /* ------------------------------------------------------------- two ways */
 .ways{padding-block:clamp(72px,12vh,140px) clamp(56px,10vh,120px)}
 .ways__grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(28px,4vw,64px);align-items:end}
-.ways h2{margin:0;font-size:var(--sc-t-2xl);line-height:1.05;max-width:9ch}
+.ways h2{margin:0;font-size:var(--sc-t-2xl);line-height:1.05;white-space:nowrap}
 .way{border-top:2px solid var(--sc-ink);padding-top:var(--sc-4)}
 .way h3{margin:0 0 6px;font-size:var(--sc-t-xl);letter-spacing:-.02em}
 .way .deg{font-size:var(--sc-t-sm);color:var(--sc-ink-soft);direction:ltr;text-align:right;display:block;margin-bottom:var(--sc-4)}
@@ -262,7 +262,6 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
         <h1>לימודי נתונים,<br><em>מהכרמל</em> עד הנגב</h1>
         <p>חמש תוכניות עתודה לתואר בהנדסה ובמדעי הנתונים, מהטכניון ועד בן־גוריון.</p>
       </div>
-      <p class="hero__tag" data-sc-cue="0 0.45 0">עתודה אחת, חמישה מסלולים.</p>
       <div class="hz-mid" id="heroHorizon" aria-hidden="true"></div>
       <div class="hz-fore" id="stations" aria-hidden="true"></div>
     </div>
@@ -271,7 +270,7 @@ button.stop__logo{border:0;padding:0;cursor:pointer}
   <!-- 2 · ORIENTATION: flow, the quiet act before the peak -->
   <section class="ways" id="ways">
     <div class="sc-wrap ways__grid">
-      <div data-sc-in><h2>עתודה אחת, שני מבנים</h2></div>
+      <div data-sc-in><h2>עתודה אחת,<br>חמישה מסלולים</h2></div>
       <div class="way" data-sc-reveal="left" data-sc-reveal-at="0.05 0.35" id="wayEng"></div>
       <div class="way" data-sc-reveal="left" data-sc-reveal-at="0.12 0.42" id="wayAtuda"></div>
     </div>
