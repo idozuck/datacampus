@@ -67,12 +67,12 @@ lines(93.8,99.2,19,53,1.8,'v',.35)+'<path d="M94 56V51H99V56" stroke-width=".5"/
 'בר־אילן: מרכז וואהל, המגדל ומרכז המורשת'),
 
 /* ---------------------------------------------------------------- Hebrew University */
-/* Givat Ram: the computer science block, the stone-pilastered library hall, a slender tower, olive trees and an arched stone terrace */
+/* Mount Scopus (stylised): a stone-pilastered hall and a slender tower */
 huji:skySvg(
 '<path d="M56 56V34H122V56" '+F+'/><path d="M54.5 34H123.5M56 31.5H122" stroke-width=".7"/>'+lines(60,118,35.6,55,5.6,'v',.55)+'<path d="M80 56V50H98V56" stroke-width=".6"/>'+
 '<path d="M131 56V14H149V56" '+F+'/><path d="M129.5 14H150.5" stroke-width=".7"/>'+wins(133.2,17,4,9,2.4,1.8,3.6,4.2)+
 '',
-'האוניברסיטה העברית: קמפוס גבעת רם'),
+'האוניברסיטה העברית: הר הצופים'),
 
 /* ---------------------------------------------------------------- Haifa */
 /* Haifa: Niemeyer's long main building on pilotis, Eshkol Tower with its crown and mast, the Carmel pines */
