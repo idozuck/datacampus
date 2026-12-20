@@ -1,18 +1,18 @@
 /* The five Atuda tracks: name, what sets the track apart, and where to read more */
 const U=[
 {id:'technion',name:'הטכניון',short:'הטכניון',city:'חיפה',subject:'הנדסת נתונים ומידע',
-type:'עתודה · תואר הנדסי, או ראשון ושני באלונים',
+type:'תואר הנדסי, או ראשון ושני באלונים',
 links:[['עמוד התואר בפקולטה','https://dds.technion.ac.il/he/tracks/bachelors-degree/data-science-and-engineering/'],['קטלוג הלימודים לשנת תשפ״ז','https://ugportal.technion.ac.il/wp-content/uploads/2026/10/%D7%A7%D7%98%D7%9C%D7%95%D7%92-%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%D7%9D-%D7%AA%D7%A9%D7%A4%D7%96-2026.2027.pdf#page=164'],['פירוט הקורסים · PDF','technion.pdf'],['תוכנית אלונים','https://web.iem.technion.ac.il/programm/alonim-excellence-program/']]},
 {id:'haifa',name:'אוניברסיטת חיפה',short:'חיפה',city:'חיפה',subject:'מדעי הנתונים',
-type:'עתודה · תואר ראשון ושני',
-links:[['תוכנית העתודה המלאה לתשפ״ז · PDF','haifa.pdf'],['תואר ראשון ותנאי קבלה','https://admissions.haifa.ac.il/computer-information-science/program/2495/'],['שנתון מדעי הנתונים','https://shnaton2027.haifa.ac.il/2026/06/30/232-תואר-ראשון-במדעי-הנתונים-b-sc/']]},
+type:'תואר ראשון ושני',
+links:[['התוכנית המלאה לתשפ״ז · PDF','haifa.pdf'],['תואר ראשון ותנאי קבלה','https://admissions.haifa.ac.il/computer-information-science/program/2495/'],['שנתון מדעי הנתונים','https://shnaton2027.haifa.ac.il/2026/06/30/232-תואר-ראשון-במדעי-הנתונים-b-sc/']]},
 {id:'ariel',name:'אוניברסיטת אריאל',short:'אריאל',city:'אריאל',subject:'מדעי הנתונים ובינה מלאכותית',
-type:'עתודה · תואר ראשון ושני',
-links:[['גיליון קורסי התואר הראשון · Excel','ariel.xlsx'],['חוברת התואר הראשון · עמוד 25','https://www.ariel.ac.il/wp/wp-content/uploads/2026/06/BA_2026_A5_MAY_newD-6.pdf#page=25'],['חוברת העתודה של האוניברסיטה','https://www.ariel.ac.il/wp/registration-and-acceptance/wp-content/uploads/sites/67/2025/12/atuda_OCT2025_11X24.pdf']]},
+type:'תואר ראשון ושני',
+links:[['גיליון קורסי התואר הראשון · Excel','ariel.xlsx'],['חוברת התואר הראשון · עמוד 25','https://www.ariel.ac.il/wp/wp-content/uploads/2026/06/BA_2026_A5_MAY_newD-6.pdf#page=25'],['חוברת האוניברסיטה','https://www.ariel.ac.il/wp/registration-and-acceptance/wp-content/uploads/sites/67/2025/12/atuda_OCT2025_11X24.pdf']]},
 {id:'biu',name:'אוניברסיטת בר־אילן',short:'בר־אילן',city:'רמת גן',subject:'הנדסת נתונים ובינה מלאכותית',
-type:'עתודה · תואר ראשון הנדסי',
+type:'תואר ראשון הנדסי',
 links:[['עמוד התואר ותנאי הקבלה','https://engineering.biu.ac.il/tracks/datascience'],['תוכניות לימוד לפי שנת כניסה','https://engineering.biu.ac.il/node/11526']]},
 {id:'bgu',name:'אוניברסיטת בן־גוריון',short:'בן־גוריון',city:'באר שבע',subject:'הנדסת נתונים',
-type:'עתודה · תואר ראשון הנדסי',
+type:'תואר ראשון הנדסי',
 links:[['עמוד התואר ותנאי הקבלה','https://www.bgu.ac.il/welcome/ba/catalog/categories/data-engineering/'],['מחשבון סכם וקבלה','https://www.bgu.ac.il/welcome/contents/pre-registration/summative-scores-calculation/']]}
 ]
