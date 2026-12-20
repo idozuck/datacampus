@@ -76,17 +76,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .rail__hit:focus-visible span{opacity:1;transform:none}
 .rail__dot{position:absolute;bottom:2px;width:10px;height:10px;margin-inline-start:-5px;border-radius:50%;background:var(--sc-accent);box-shadow:0 0 0 4px color-mix(in oklab,var(--sc-accent) 22%,transparent);left:0;will-change:transform}
 
-/* ------------------------------------------------------------- two ways */
-.ways{padding-block:clamp(72px,12vh,140px) clamp(56px,10vh,120px)}
-.ways__grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(28px,4vw,64px);align-items:end}
-.ways h2{margin:0;font-size:var(--sc-t-2xl);line-height:1.05;white-space:nowrap}
-.way{border-top:2px solid var(--sc-ink);padding-top:var(--sc-4)}
-.way h3{margin:0 0 6px;font-size:var(--sc-t-xl);letter-spacing:-.02em}
-.way .deg{font-size:var(--sc-t-sm);color:var(--sc-ink-soft);direction:ltr;text-align:right;display:block;margin-bottom:var(--sc-4)}
-.way p{margin:0 0 var(--sc-5);color:var(--sc-ink-soft);line-height:1.6;max-width:36ch}
-.way ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.way li{display:flex;align-items:center;gap:8px;font-size:.9rem;padding:5px 12px 5px 5px;background:var(--sc-surface);border-radius:40px;box-shadow:0 0 0 1px var(--sc-hairline)}
-.way li img{width:26px;height:26px;object-fit:contain}
 
 /* ------------------------------------------------------------- the stops (peak) */
 .stops__stage{display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-bottom:var(--rail-h)}
@@ -125,15 +114,11 @@ html.dragging{scroll-snap-type:none!important;scroll-behavior:auto!important}
 html.snap{scroll-snap-type:y mandatory}
 .hero,.stops{position:relative}
 .snap-mark{position:absolute;inset-inline-start:0;width:1px;height:1px;pointer-events:none;visibility:hidden;scroll-snap-align:start;scroll-snap-stop:always}
-html.snap .ways{scroll-snap-align:start;scroll-snap-stop:always}
 html.snap .foot{scroll-snap-align:end;scroll-snap-stop:always}
 /* logos that jump */
 button.station{padding:0;cursor:pointer;border:0}
 .station .nm{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:3px 10px 4px;border-radius:40px;background:color-mix(in oklab,#fff 82%,transparent);box-shadow:0 0 0 1px var(--sc-hairline);backdrop-filter:blur(6px);font-family:var(--sc-font-display);font-size:clamp(.72rem,.62rem + .25vw,.86rem);font-weight:500;letter-spacing:.005em;line-height:1.2;color:#14233F;pointer-events:none}
 .hz-fore{pointer-events:none}.hz-fore .station{pointer-events:auto}
-.way li button{display:flex;align-items:center;gap:8px;font:inherit;color:inherit;padding:0;background:none;border:0;cursor:pointer}
-.way li{transition:box-shadow .15s}
-@media(hover:hover) and (pointer:fine){.way li:hover{box-shadow:0 0 0 1px var(--sc-ink)}}
 /* the pager: only in the phone swipe layout */
 .pager{display:none}
 .stops.swipe .stops__stage{height:auto;overflow:visible;padding:clamp(76px,12vh,110px) 0 calc(var(--rail-h) + 28px)}
@@ -157,7 +142,6 @@ button.station{padding:0;cursor:pointer;border:0}
   .stop__links{margin-top:14px}
   .stops.swipe .stop__draw svg{max-height:84px;width:auto;max-width:100%;margin-inline:auto}
   .stops.swipe .stops__stage{padding-top:84px}
-  .way li{padding:7px 14px 7px 7px}
   .rail__hit span{display:none}
   .bar .manta{padding:5px 13px 6px}
   .bar .manta img{width:38px;height:38px}
@@ -167,7 +151,6 @@ button.station{padding:0;cursor:pointer;border:0}
       .station{width:38px}
   .station .nm{bottom:calc(100% + 6px);padding:2px 7px 3px;font-size:.66rem}
   .hz-far{height:34vh;bottom:16vh}
-  .ways__grid{grid-template-columns:1fr}
   .stop{width:84vw;grid-template-columns:1fr;grid-template-rows:auto auto;gap:var(--sc-4)}
   .stop__left{grid-column:1;grid-row:1}
   .stop__draw{grid-column:1;grid-row:2}
@@ -206,14 +189,6 @@ button.station{padding:0;cursor:pointer;border:0}
     </div>
   </section>
 
-  <!-- 2 · ORIENTATION: flow, the quiet act before the peak -->
-  <section class="ways" id="ways">
-    <div class="sc-wrap ways__grid">
-      <div data-sc-in><h2>עתודה אחת,<br>חמישה מסלולים</h2></div>
-      <div class="way" data-sc-reveal="left" data-sc-reveal-at="0.05 0.35" id="wayEng"></div>
-      <div class="way" data-sc-reveal="left" data-sc-reveal-at="0.12 0.42" id="wayAtuda"></div>
-    </div>
-  </section>
 
   <!-- 3 · DISCOVERY (peak): pinned travel south, each campus draws itself -->
   <section class="stops" id="stops" data-sc-act="pin" data-sc-span="5.8">
@@ -242,7 +217,7 @@ button.station{padding:0;cursor:pointer;border:0}
 <script src="sky.js?v=26"></script>
 <script src="brand.js?v=26"></script>
 <script src="data.js?v=26"></script>
-<script src="main.js?v=30"></script>
+<script src="main.js?v=31"></script>
 <script src="scrollcraft.js?v=26"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>

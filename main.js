@@ -28,10 +28,6 @@ const railSegs=[...rail.querySelectorAll('.seg')]
 $('#stations').innerHTML=ORDER.map(id=>'<button class="station" data-go="'+id+'" aria-label="מעבר אל '+byId[id].name+'"><img src="'+BRAND[id].logo+'" alt=""><span class="nm">'+byId[id].short+'</span></button>').join('')
 const stations=[...document.querySelectorAll('.station')]
 
-/* ---------- act 2: the two ways ---------- */
-const pill=id=>'<li><button data-go="'+id+'"><img src="'+BRAND[id].logo+'" alt="">'+byId[id].name+'</button></li>'
-$('#wayEng').innerHTML='<h3>תואר ראשון</h3><span class="deg">B.Sc. · 4 שנים</span><ul>'+['technion','biu','bgu'].map(pill).join('')+'</ul>'
-$('#wayAtuda').innerHTML='<h3>תואר ראשון ושני</h3><span class="deg">B.Sc. + M.Sc. · 4 עד 4.5 שנים</span><ul>'+['technion','haifa','ariel'].map(pill).join('')+'</ul>'
 
 /* ---------- act 3: the stops ---------- */
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 19 5 5m0 13V5h13"/></svg>'
@@ -149,7 +145,7 @@ function placeMarks(){
 addEventListener('load',placeMarks);addEventListener('resize',placeMarks);setTimeout(placeMarks,60)
 /* wheel and trackpad: any movement is one step; the rest of that gesture (trackpad momentum) is absorbed */
 const snapYs=()=>{const ys=[...document.querySelectorAll('.snap-mark')].map(m=>m.getBoundingClientRect().top+scrollY)
-  ys.push($('.ways').getBoundingClientRect().top+scrollY,document.documentElement.scrollHeight-innerHeight)
+  ys.push(document.documentElement.scrollHeight-innerHeight)
   return [...new Set(ys.map(Math.round))].sort((a,b)=>a-b)}
 let wheelLock=false,quiet=0,target=null
 function release(){clearTimeout(quiet);quiet=setTimeout(()=>{if(target===null||Math.abs(scrollY-target)<3){wheelLock=false;target=null}else release()},170)}
