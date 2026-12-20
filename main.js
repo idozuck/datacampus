@@ -33,8 +33,8 @@ const stations=[...document.querySelectorAll('.station')]
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 19 5 5m0 13V5h13"/></svg>'
 $('#track').innerHTML=ORDER.map(id=>{const u=byId[id],b=BRAND[id]
   return '<article class="stop" style="--c:'+b.draw+'" aria-label="'+u.name+'">'+
-  '<div class="stop__left"><div class="stop__id"><div class="stop__logo"><img src="'+b.logo+'" alt="סמל '+u.name+'"></div><div><h3>'+u.name+'</h3><span class="stop__city">'+u.city+' · '+u.subject+'</span></div></div>'+
-  '<span class="stop__tag">'+u.type+'</span>'+
+  '<div class="stop__left"><div class="stop__id"><div class="stop__logo"><img src="'+b.logo+'" alt="סמל '+u.name+'"></div><div><h3>'+u.name+'</h3></div></div>'+
+  '<div class="stop__facts"><span class="f1">'+u.faculty+'</span><span class="f2">'+u.degree+'</span><span class="stop__tag f3">'+u.type+'</span></div>'+
   '<ul class="stop__links">'+u.links.map(([t,h])=>'<li><a href="'+h+'" target="_blank" rel="noopener">'+t+arrow+'</a></li>').join('')+'</ul></div>'+
   '<div class="stop__draw" aria-hidden="true">'+SKY[id]+'</div></article>'}).join('')
 $('#track').insertAdjacentHTML('beforebegin','<nav class="pager" aria-label="מעבר בין הקמפוסים">'+ORDER.map(id=>'<button data-go="'+id+'" style="--c:'+BRAND[id].draw+'" aria-label="'+byId[id].name+'"><span class="lg"><img src="'+BRAND[id].logo+'" alt=""></span><span class="nm">'+byId[id].short+'</span></button>').join('')+'</nav>')

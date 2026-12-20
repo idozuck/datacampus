@@ -97,6 +97,10 @@ html.dragging{scroll-snap-type:none!important;scroll-behavior:auto!important}
 .stop__logo img{width:72%;height:72%;object-fit:contain}
 .stop h3{margin:0;font-size:var(--sc-t-2xl);line-height:1.02;letter-spacing:-.035em}
 .stop__city{display:block;font-size:var(--sc-t-sm);color:var(--sc-ink-soft);margin-top:4px}
+.stop__facts{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:var(--sc-5)}
+.stop__facts .f1{font-size:var(--sc-t-sm);color:var(--sc-ink-soft);line-height:1.3}
+.stop__facts .f2{font-size:clamp(1.15rem,1rem + .5vw,1.45rem);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.stop__facts .f3{margin-top:8px}
 .stop__tag{display:inline-block;margin-top:var(--sc-5);padding:6px 14px;border-radius:40px;background:color-mix(in oklab,var(--c) 11%,var(--sc-surface));color:var(--sc-ink);font-size:.92rem;font-weight:600;box-shadow:0 0 0 1px color-mix(in oklab,var(--c) 38%,transparent)}
 .stop__links{display:flex;flex-direction:column;margin:var(--sc-5) 0 0;padding:0;list-style:none;border-top:1px solid var(--sc-hairline-strong);max-width:46ch}
 .stop__links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:10px 2px;border-bottom:1px solid var(--sc-hairline);color:var(--sc-ink);text-decoration:none;font-weight:500;line-height:1.35;transition:color .15s,opacity .15s}
@@ -221,8 +225,8 @@ button.station{padding:0;cursor:pointer;border:0}
 
 <script src="sky.js?v=26"></script>
 <script src="brand.js?v=26"></script>
-<script src="data.js?v=33"></script>
-<script src="main.js?v=33"></script>
+<script src="data.js?v=34"></script>
+<script src="main.js?v=34"></script>
 <script src="scrollcraft.js?v=26"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
