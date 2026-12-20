@@ -1,7 +1,7 @@
 /* The five Atuda tracks: name, what sets the track apart, and where to read more */
 const U=[
 {id:'technion',name:'הטכניון',short:'הטכניון',faculty:'הפקולטה למדעי הנתונים וההחלטות',degree:'הנדסת נתונים ומידע',
-type:'תואר הנדסי, או ראשון ושני באלונים',
+type:'תואר הנדסי, או ראשון ושני',
 links:[['עמוד התואר בפקולטה','https://dds.technion.ac.il/he/tracks/bachelors-degree/data-science-and-engineering/'],['קטלוג הלימודים לשנת תשפ״ז','https://ugportal.technion.ac.il/wp-content/uploads/2026/10/%D7%A7%D7%98%D7%9C%D7%95%D7%92-%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%D7%9D-%D7%AA%D7%A9%D7%A4%D7%96-2026.2027.pdf#page=164'],['פירוט הקורסים · PDF','technion.pdf'],['תוכנית אלונים','https://web.iem.technion.ac.il/programm/alonim-excellence-program/']]},
 {id:'haifa',name:'אוניברסיטת חיפה',short:'חיפה',faculty:'הפקולטה למדעי המחשב והמידע',degree:'מדעי הנתונים',
 type:'תואר ראשון ושני',
