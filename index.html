@@ -43,9 +43,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .hz-far{position:absolute;inset-inline:0;bottom:12vh;width:100%;height:46vh;color:#C6D6F1;will-change:transform}
 .hz-far path{fill:currentColor}
 .hero__copy{position:absolute;inset-inline-start:var(--sc-gutter);top:clamp(88px,calc(17vh - 24px),190px);max-width:92vw;z-index:2}
-.hero__copy h1{font-size:clamp(2.8rem,1.2rem + 5.4vw,min(6.6rem,12vh));font-weight:600;line-height:1.08;letter-spacing:-.028em;color:#14233F;margin:0;text-wrap:balance}
+.hero__copy h1{font-size:clamp(2.6rem,1rem + 4.6vw,min(5.6rem,9.6vh));font-weight:600;line-height:1.08;letter-spacing:-.028em;color:#14233F;margin:0;text-wrap:balance}
 .hero__copy h1 em{font-style:normal;color:#3462C9}
-.hero__copy p{margin:var(--sc-5) 0 0;max-width:46ch;font-size:var(--sc-t-lg);line-height:1.5;color:var(--sc-ink-soft)}
+.hero__copy .h1__in{display:block;margin-top:.32em;font-size:clamp(1.05rem,.8rem + 1.1vw,1.7rem);font-weight:500;letter-spacing:-.005em;line-height:1.25;color:#14233F}
+.hero__copy p{margin:var(--sc-3) 0 0;max-width:46ch;font-size:var(--sc-t-lg);line-height:1.5;color:var(--sc-ink-soft)}
 .hero__tag{position:absolute;inset-inline-start:var(--sc-gutter);bottom:clamp(14px,3.2vh,36px);margin:0;z-index:4;font-size:clamp(1.05rem,.8rem + .9vw,1.6rem);font-weight:700;letter-spacing:-.02em;color:var(--sc-ink)}
 .hz-mid{position:absolute;inset:0;z-index:3;pointer-events:none}
 .hseg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter,opacity}
@@ -197,8 +198,8 @@ button.station{padding:0;cursor:pointer;border:0}
     <div data-sc-stage class="hero__stage">
       <svg class="hz-far" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1000 58Q965 26 905 36T790 52Q720 70 650 66T530 60Q480 40 430 50T330 66Q260 76 190 70T70 72Q35 70 0 76V100H1000Z"/></svg>
       <div class="hero__copy" data-sc-cue="0 0.5 0">
-        <h1>לימודי דאטה סיינס<br><em>ובינה מלאכותית</em></h1>
-        <p>חמישה מסלולי עתודה, מהטכניון בצפון ועד <span style="white-space:nowrap">בן־גוריון</span> בדרום.</p>
+        <h1>מגמת הנדסת נתונים<br><em>ובינה מלאכותית (AI)</em><span class="h1__in">במסגרת העתודה האקדמית בצה״ל</span></h1>
+        <p>מוסדות ותוכניות לימוד במגמה</p>
       </div>
       <div class="hz-mid" id="heroHorizon" aria-hidden="true"></div>
       <div class="hz-fore" id="stations" aria-hidden="true"></div>
