@@ -85,9 +85,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 .stops__next.off{opacity:0;pointer-events:none;transform:scale(.9)}
 .stops__next:active{transform:scale(.94)}
-@media(hover:hover) and (pointer:fine){.stops__next:hover{transform:translateX(3px);box-shadow:0 0 0 1px var(--sc-hairline-strong),0 12px 24px -12px rgb(15 23 32/.45)}}
+.stops__prev{right:auto;left:var(--sc-gutter)}
+.stops__prev svg{animation-name:nudgeL}
+@keyframes nudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@media(hover:hover) and (pointer:fine){.stops__prev:hover{transform:translateX(-3px)}.stops__next:hover{transform:translateX(3px);box-shadow:0 0 0 1px var(--sc-hairline-strong),0 12px 24px -12px rgb(15 23 32/.45)}}
 .stops.swipe .stops__next{display:none}
-@media(prefers-reduced-motion:reduce){.stops__next{display:none}}
+@media(prefers-reduced-motion:reduce){.stops__next svg{animation:none}}
 .stop{flex:none;width:100vw;box-sizing:border-box;padding-inline:max(var(--sc-gutter),calc((100vw - 1180px) / 2));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);grid-template-rows:auto 1fr;gap:var(--sc-5) clamp(24px,4vw,64px);align-items:start}
 @media(hover:hover) and (pointer:fine){.stops:not(.swipe) .stops__stage{cursor:grab}}
 .dragging,.dragging *{user-select:none;cursor:grabbing!important}
@@ -107,6 +110,19 @@ html.dragging{scroll-snap-type:none!important;scroll-behavior:auto!important}
 .stop__tag{display:inline-block;margin-top:var(--sc-5);padding:6px 14px;border-radius:40px;background:color-mix(in oklab,var(--c) 11%,var(--sc-surface));color:var(--sc-ink);font-size:.92rem;font-weight:600;box-shadow:0 0 0 1px color-mix(in oklab,var(--c) 38%,transparent)}
 .stop__links{display:flex;flex-direction:column;margin:var(--sc-5) 0 0;padding:0;list-style:none;border-top:1px solid var(--sc-hairline-strong);max-width:46ch}
 .stop__links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:10px 2px;border-bottom:1px solid var(--sc-hairline);color:var(--sc-ink);text-decoration:none;font-weight:500;line-height:1.35;transition:color .15s,opacity .15s}
+.stop__courses{max-width:46ch;border-bottom:1px solid var(--sc-hairline)}
+.stop__courses summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:10px 2px;cursor:pointer;font-weight:600;color:var(--c)}
+.stop__courses summary::-webkit-details-marker{display:none}
+.stop__courses summary svg{flex:none;transition:transform .2s var(--ease)}
+.stop__courses[open] summary svg{transform:rotate(180deg)}
+.stop__cbody{max-height:clamp(150px,27vh,300px);overflow:auto;overscroll-behavior:contain;padding:0 2px 12px}
+.stops:not(.swipe) .stop__courses{position:relative}
+.stops:not(.swipe) .stop__courses[open] .stop__cbody{position:absolute;bottom:calc(100% + 6px);inset-inline:0;z-index:8;max-height:min(42vh,320px);padding:6px 16px 14px;background:var(--sc-surface);border-radius:16px;box-shadow:0 0 0 1px var(--sc-hairline-strong),0 22px 44px -18px rgb(15 23 32/.38)}
+.stop__cbody h4{margin:12px 0 4px;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:var(--sc-ink-soft)}
+.stop__cbody ul{margin:0;padding:0;list-style:none}
+.stop__cbody li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.92rem;line-height:1.35;border-bottom:1px dashed var(--sc-hairline)}
+.stop__cbody li b{flex:none;font-weight:500;color:var(--sc-ink-soft);font-variant-numeric:tabular-nums}
+.stop__cbody .cnote{margin:12px 0 0;font-size:.82rem;line-height:1.45;color:var(--sc-ink-soft)}
 .stop__links svg{flex:none;width:16px;height:16px;color:var(--c);transition:transform .18s var(--ease)}
 .stop__links a:active{opacity:.7}
 @media(hover:hover) and (pointer:fine){.stop__links a:hover{color:var(--c)}.stop__links a:hover svg{transform:translate(-3px,-3px)}}
@@ -206,6 +222,7 @@ button.station{padding:0;cursor:pointer;border:0}
   <section class="stops" id="stops" data-sc-act="pin" data-sc-span="5.8">
     <div data-sc-stage class="stops__stage">
       <div class="track" id="track"></div>
+      <button class="stops__next stops__prev off" id="stopsPrev" type="button" aria-label="למסלול הקודם"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       <button class="stops__next" id="stopsNext" type="button" aria-label="למסלול הבא"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </section>
@@ -228,8 +245,8 @@ button.station{padding:0;cursor:pointer;border:0}
 
 <script src="sky.js?v=26"></script>
 <script src="brand.js?v=26"></script>
-<script src="data.js?v=48"></script>
-<script src="main.js?v=47"></script>
+<script src="data.js?v=54"></script>
+<script src="main.js?v=54"></script>
 <script src="scrollcraft.js?v=26"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
