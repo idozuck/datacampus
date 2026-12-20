@@ -8,12 +8,12 @@ const N=ORDER.length
 const phoneMQ=matchMedia('(max-width: 760px)'),swipe=phoneMQ.matches&&!reduce
 phoneMQ.addEventListener('change',()=>{if(!reduce&&phoneMQ.matches!==swipe)location.reload()})
 
-/* ---------- the horizon drawing: five campus skylines, north on the right ---------- */
+/* ---------- the horizon drawing: campus skylines, north on the right ---------- */
 const inner=id=>SKY[id].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(/<title>.*?<\/title>/,'')
 function horizon(){
-  return '<svg viewBox="0 0 1000 66" preserveAspectRatio="xMidYMax meet">'+ORDER.map((id,i)=>
-    '<g class="seg" data-i="'+i+'" style="color:'+BRAND[id].draw+'"><svg x="'+(800-200*i)+'" y="0" width="200" height="60" viewBox="0 0 200 60" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">'+inner(id)+'</svg></g>').join('')+
-    '<path class="route" d="M0 62.5H1000"/></svg>'}
+  return '<svg viewBox="0 0 '+200*N+' 66" preserveAspectRatio="xMidYMax meet">'+ORDER.map((id,i)=>
+    '<g class="seg" data-i="'+i+'" style="color:'+BRAND[id].draw+'"><svg x="'+(200*(N-1)-200*i)+'" y="0" width="200" height="60" viewBox="0 0 200 60" overflow="visible" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">'+inner(id)+'</svg></g>').join('')+
+    '<path class="route" d="M0 62.5H'+200*N+'"/></svg>'}
 /* hero: the same five campuses as separate pieces, so each can start where it is best seen and fly to its rail slot */
 $('#heroHorizon').innerHTML=ORDER.map((id,i)=>'<div class="hseg'+(i%2?' back':'')+'" style="color:'+BRAND[id].draw+'"><svg viewBox="0 0 200 66" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">'+inner(id)+'<path class="route" d="M0 62.5H200" stroke="#0F1720" stroke-width=".6" stroke-dasharray="3 3" opacity=".5"/></svg></div>').join('')
 const hsegs=[...document.querySelectorAll('.hseg')]
@@ -21,7 +21,7 @@ $('#railHorizon').innerHTML=horizon()
 
 /* rail hit targets */
 const rail=$('#rail'),barEl=$('.bar')
-rail.insertAdjacentHTML('beforeend',ORDER.map((id,i)=>'<button class="rail__hit" style="right:'+(i*20)+'%" data-i="'+i+'" aria-label="'+byId[id].name+'"><span>'+byId[id].name+'</span></button>').join(''))
+rail.insertAdjacentHTML('beforeend',ORDER.map((id,i)=>'<button class="rail__hit" style="right:'+(i*100/N)+'%;width:'+100/N+'%" data-i="'+i+'" aria-label="'+byId[id].name+'"><span>'+byId[id].name+'</span></button>').join(''))
 const railSegs=[...rail.querySelectorAll('.seg')]
 
 /* hero stations: the five logos standing over their campuses */
@@ -44,6 +44,7 @@ document.querySelectorAll('.stop__draw path,.stop__draw ellipse').forEach(p=>p.s
 const stops=[...document.querySelectorAll('.stop')],drawn=stops.map(()=>reduce?1:0)
 stops.forEach((s,i)=>s.style.setProperty('--d',drawn[i]))
 
+document.querySelector('.home').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})})
 /* ---------- logos jump to their campus ---------- */
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-go],.rail__hit');if(!t)return
@@ -72,9 +73,9 @@ function goStop(i){
   scrollTo({top:top+stopFrac(i)*(r.height-innerHeight),behavior:'smooth'})}
 
 let curPos=0
-const nextBtn=$('#stopsNext')
+const nextBtn=$('#stopsPrev')   /* RTL: the next campus is to the left, so the left button goes on */
 nextBtn.addEventListener('click',()=>goStop(Math.min(N-1,Math.floor(curPos+.01)+1)))
-const prevBtn=$('#stopsPrev')
+const prevBtn=$('#stopsNext')
 prevBtn.addEventListener('click',()=>goStop(Math.max(0,Math.ceil(curPos-.01)-1)))
 let ticking=false
 function frame(){
@@ -82,12 +83,12 @@ function frame(){
   const vw=innerWidth,vh=innerHeight,phone=vw<760
   /* hero: the big horizon pushes in, then shrinks and docks into the rail */
   const hp=reduce?0:pinP(hero)
-  const bw=vw/5,bh=bw*.33
+  const bw=vw/N,bh=bw*.33
   /* where each campus starts on the first screen: desktop one deep row, phone three rows north to south */
   function start(i){
     if(phone){
-      const tier=vh<720?0:vh<760?1:2,k=[1.3,1.8,2.2][tier],gap=[80,96,118][tier],s=k,w=bw*s,h=bh*s,g=Math.max(14,vw*.04),row=[0,0,1,1,2][i]
-      const x=i===4?(vw-w)/2:(i%2===0?vw-g-w:g)
+      const tier=vh<720?0:vh<760?1:2,k=[1.3,1.8,2.2][tier],gap=[80,96,118][tier],s=k,w=bw*s,h=bh*s,g=Math.max(14,vw*.04),row=Math.floor(i/2)
+      const x=(i===N-1&&N%2===1)?(vw-w)/2:(i%2===0?vw-g-w:g)
       const yb=(tier===0?vh*.545:Math.max(vh*.5,380))+row*(h+gap)
       return {x,y:yb-h,s,o:1}}
     const back=i%2===1,f=clamp(vh/860,.78,1),s=(back?1.12:1.48)*f,w=bw*s,h=bh*s
@@ -136,7 +137,7 @@ function frame(){
   curPos=pos;nextBtn.classList.toggle('off',swipe||pos>N-1.05);prevBtn.classList.toggle('off',swipe||pos<.05)
   pagerBtns.forEach((b,i)=>b.setAttribute('aria-current',Math.round(pos)===i?'true':'false'))
   railSegs.forEach((g,i)=>{g.classList.toggle('inked',drawn[i]>.85);g.classList.toggle('here',Math.round(pos)===i)})
-  dot.style.transform='translate3d('+(vw-(100+200*pos)/1000*vw).toFixed(1)+'px,0,0)'
+  dot.style.transform='translate3d('+(vw-(100+200*pos)/(200*N)*vw).toFixed(1)+'px,0,0)'
 }
 /* ---------- snap points: one scroll gesture moves one beat ---------- */
 function mark(sec,top,key){let el=sec.querySelector(':scope>.snap-mark[data-k="'+key+'"]')

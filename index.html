@@ -35,6 +35,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .bar__end{margin-inline-start:auto;display:flex;align-items:center;gap:var(--sc-4)}
 .manta{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--sc-ink);font-size:.8rem;font-weight:500;line-height:1.1;white-space:nowrap;padding:6px 18px 7px;border-radius:26px;background:color-mix(in oklab,var(--sc-surface) 88%,transparent);box-shadow:0 0 0 1px var(--sc-hairline);backdrop-filter:blur(6px)}
 .manta img{width:40px;height:40px;border-radius:50%;background:#fff;padding:4px;box-sizing:border-box;flex:none}
+.home{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 18px;border-radius:26px;color:var(--sc-ink);text-decoration:none;font-size:.88rem;font-weight:600;background:color-mix(in oklab,var(--sc-surface) 88%,transparent);box-shadow:0 0 0 1px var(--sc-hairline);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:box-shadow .15s var(--ease),transform .15s var(--ease)}
+.home:active{transform:scale(.96)}
+@media(hover:hover) and (pointer:fine){.home:hover{box-shadow:0 0 0 1px var(--sc-hairline-strong)}}
 .bar .manta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 @media(hover:hover) and (pointer:fine){.manta:hover{box-shadow:0 0 0 1px var(--sc-hairline-strong)}}
 
@@ -87,6 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .stops__next:active{transform:scale(.94)}
 .stops__prev{right:auto;left:var(--sc-gutter)}
 .stops__prev svg{animation-name:nudgeL}
+#stopsNext svg{animation:none}
 @keyframes nudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
 @media(hover:hover) and (pointer:fine){.stops__prev:hover{transform:translateX(-3px)}.stops__next:hover{transform:translateX(3px);box-shadow:0 0 0 1px var(--sc-hairline-strong),0 12px 24px -12px rgb(15 23 32/.45)}}
 .stops.swipe .stops__next{display:none}
@@ -173,6 +177,8 @@ button.station{padding:0;cursor:pointer;border:0}
   .stops.swipe .stops__stage{padding-top:84px}
   .rail__hit span{display:none}
   .bar .manta{padding:5px 13px 6px}
+  .home{width:44px;padding:0;justify-content:center}
+  .home span{display:none}
   .bar .manta img{width:38px;height:38px}
   .hero__copy{top:92px;max-width:92vw}
   .hero__copy h1{font-size:clamp(2.1rem,9.4vw,3rem);line-height:1.1}
@@ -199,6 +205,7 @@ button.station{padding:0;cursor:pointer;border:0}
 <span data-sc-progress></span>
 
 <header class="bar">
+  <a class="home" href="#top" aria-label="חזרה לדף הבית"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg><span>דף הבית</span></a>
   <a class="manta" href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%A2%D7%AA%D7%95%D7%93%D7%94-%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA/" target="_blank" rel="noopener" title="מנט״א · המנהלת לכוח אדם טכנולוגי אקדמי"><img src="logos/atuda-star.png" alt="סמל העתודה האקדמית" width="44" height="43"><span>אתר העתודה האקדמית</span></a>
 </header>
 
@@ -222,8 +229,8 @@ button.station{padding:0;cursor:pointer;border:0}
   <section class="stops" id="stops" data-sc-act="pin" data-sc-span="5.8">
     <div data-sc-stage class="stops__stage">
       <div class="track" id="track"></div>
-      <button class="stops__next stops__prev off" id="stopsPrev" type="button" aria-label="למסלול הקודם"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button class="stops__next" id="stopsNext" type="button" aria-label="למסלול הבא"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="stops__next stops__prev" id="stopsPrev" type="button" aria-label="למסלול הבא"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="stops__next off" id="stopsNext" type="button" aria-label="למסלול הקודם"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </section>
 
@@ -246,7 +253,7 @@ button.station{padding:0;cursor:pointer;border:0}
 <script src="sky.js?v=26"></script>
 <script src="brand.js?v=26"></script>
 <script src="data.js?v=55"></script>
-<script src="main.js?v=55"></script>
+<script src="main.js?v=57"></script>
 <script src="scrollcraft.js?v=26"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>
