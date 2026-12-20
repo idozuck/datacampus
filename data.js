@@ -12,6 +12,9 @@ courses:{"groups":[["שנה ג׳ וד׳",[["למידה באמצעות חיזוק
 {id:'biu',name:'אוניברסיטת בר־אילן',short:'בר־אילן',faculty:'הפקולטה להנדסה ע״ש אלכסנדר קופקין',degree:'הנדסת נתונים ובינה מלאכותית',
 type:'תואר ראשון הנדסי',deg:'B.Sc.',years:'ארבע שנתי',
 links:[['עמוד התואר ותנאי הקבלה','https://engineering.biu.ac.il/tracks/datascience'],['תוכניות לימוד לפי שנת כניסה','https://engineering.biu.ac.il/node/11526']]},
+{id:'huji',name:'האוניברסיטה העברית',short:'העברית',faculty:'בית הספר להנדסה ולמדעי המחשב',degree:'מדעי המחשב בשילוב סטטיסטיקה ומדע הנתונים',
+type:'תואר ראשון דו־חוגי',deg:'',years:'',opts:[['תואר ראשון דו־חוגי','','']],
+links:[['מסלולי העתודה באוניברסיטה','https://new.huji.ac.il/לימודי-עתודה'],['עמוד התואר ותנאי הקבלה','https://info.huji.ac.il/bachelor/Computer-Sciences'],['תוכניות לתואר ראשון בבית הספר','https://www.cs.huji.ac.il/he/academics/programs-for-bachelors-degree']]},
 {id:'bgu',name:'אוניברסיטת בן־גוריון',short:'בן־גוריון',faculty:'הפקולטה למדעי המחשב והמידע ע״ש שטיין',degree:'הנדסת נתונים',
 type:'תואר ראשון הנדסי',deg:'B.Sc.',years:'ארבע שנתי',
 links:[['עמוד התואר ותנאי הקבלה','https://www.bgu.ac.il/welcome/ba/catalog/categories/data-engineering/'],['מחשבון סכם וקבלה','https://www.bgu.ac.il/welcome/contents/pre-registration/summative-scores-calculation/']]}

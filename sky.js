@@ -76,6 +76,18 @@ tree(112,3)+cyp(118,11)+
 '<path d="M152 56V36H174V56" '+F+'/><path d="M151 36H175" stroke-width=".7"/>'+wins(154.5,38.5,4,5,3,2.2,4.5,3.4),
 'בר־אילן: מרכז וואהל, המגדל ומרכז המורשת'),
 
+/* ---------------------------------------------------------------- Hebrew University */
+/* Givat Ram: the computer science block, the stone-pilastered library hall, a slender tower, olive trees and an arched stone terrace */
+huji:skySvg(
+'<path d="M4 56V36H46V56" '+F+'/><path d="M3 36H47" stroke-width=".7"/>'+wins(7,39,9,3,2.8,2,4.4,4.2)+lines(4,46,52,56,3,'v',.4)+
+cyp(50,12)+
+'<path d="M56 56V34H122V56" '+F+'/><path d="M54.5 34H123.5M56 31.5H122" stroke-width=".7"/>'+lines(60,118,35.6,55,5.6,'v',.55)+'<path d="M80 56V50H98V56" stroke-width=".6"/>'+
+tree(126,3)+
+'<path d="M131 56V14H149V56" '+F+'/><path d="M129.5 14H150.5" stroke-width=".7"/>'+wins(133.2,17,4,9,2.4,1.8,3.6,4.2)+
+olive(158,3)+
+'<path d="M164 56V44H198V56" '+F+'/><path d="M163 44H199" stroke-width=".7"/><path d="M167 56V50.5A2.5 2.5 0 0 1 172 50.5V56M175 56V50.5A2.5 2.5 0 0 1 180 50.5V56M183 56V50.5A2.5 2.5 0 0 1 188 50.5V56M191 56V50.5A2.5 2.5 0 0 1 196 50.5V56" stroke-width=".6"/>'+lines(166,196,46,48.5,4,'v',.35),
+'האוניברסיטה העברית: קמפוס גבעת רם'),
+
 /* ---------------------------------------------------------------- Haifa */
 /* Haifa: Niemeyer's long main building on pilotis, Eshkol Tower with its crown and mast, the Carmel pines */
 haifa:skySvg(
