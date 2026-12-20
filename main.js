@@ -30,7 +30,7 @@ const stations=[...document.querySelectorAll('.station')]
 
 
 /* ---------- act 3: the stops ---------- */
-const courses=u=>!u.courses?'':'<details class="stop__courses"><summary>קורסי חובה במגמה<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="stop__cbody">'+u.courses.groups.map(g=>'<h4>'+g[0]+'</h4><ul>'+g[1].map(c=>'<li><span>'+c[0]+'</span>'+(c[1]?'<b>'+c[1]+'</b>':'')+'</li>').join('')+'</ul>').join('')+(u.courses.note?'<p class="cnote">'+u.courses.note+'</p>':'')+'</div></details>'
+const courses=u=>!u.courses?'':'<details class="stop__courses"><summary>קורסי חובה לעתודאים<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="stop__cbody">'+u.courses.groups.map(g=>'<h4>'+g[0]+'</h4><ul>'+g[1].map(c=>'<li><span>'+c[0]+'</span>'+(c[1]?'<b>'+c[1]+'</b>':'')+'</li>').join('')+'</ul>').join('')+(u.courses.note?'<p class="cnote">'+u.courses.note+'</p>':'')+'</div></details>'
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 19 5 5m0 13V5h13"/></svg>'
 $('#track').innerHTML=ORDER.map(id=>{const u=byId[id],b=BRAND[id]
   return '<article class="stop" style="--c:'+b.draw+'" aria-label="'+u.name+'">'+
