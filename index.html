@@ -79,8 +79,15 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 
 /* ------------------------------------------------------------- the stops (peak) */
 .stops__stage{display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-bottom:var(--rail-h)}
-.stops__head{position:absolute;top:clamp(76px,12vh,120px);inset-inline-start:var(--sc-gutter);margin:0;font-size:var(--sc-t-sm);font-weight:600;letter-spacing:.02em;color:var(--sc-ink-soft)}
 .track{display:flex;gap:0;padding-inline:0;width:max-content;will-change:transform}
+.stops__next{position:absolute;right:var(--sc-gutter);bottom:calc(var(--rail-h) + 22px);z-index:6;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#14233F;background:color-mix(in oklab,#fff 78%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--sc-hairline),0 10px 22px -12px rgb(15 23 32/.4);transition:transform .2s var(--ease),opacity .25s var(--ease),box-shadow .2s}
+.stops__next svg{animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.stops__next.off{opacity:0;pointer-events:none;transform:scale(.9)}
+.stops__next:active{transform:scale(.94)}
+@media(hover:hover) and (pointer:fine){.stops__next:hover{transform:translateX(3px);box-shadow:0 0 0 1px var(--sc-hairline-strong),0 12px 24px -12px rgb(15 23 32/.45)}}
+.stops.swipe .stops__next{display:none}
+@media(prefers-reduced-motion:reduce){.stops__next{display:none}}
 .stop{flex:none;width:100vw;box-sizing:border-box;padding-inline:max(var(--sc-gutter),calc((100vw - 1180px) / 2));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);grid-template-rows:auto 1fr;gap:var(--sc-5) clamp(24px,4vw,64px);align-items:start}
 @media(hover:hover) and (pointer:fine){.stops:not(.swipe) .stops__stage{cursor:grab}}
 .dragging,.dragging *{user-select:none;cursor:grabbing!important}
@@ -122,7 +129,6 @@ button.station{padding:0;cursor:pointer;border:0}
 /* the pager: only in the phone swipe layout */
 .pager{display:none}
 .stops.swipe .stops__stage{height:auto;overflow:visible;padding:clamp(76px,12vh,110px) 0 calc(var(--rail-h) + 28px)}
-.stops.swipe .stops__head{position:static;margin:0 var(--sc-gutter) 18px}
 .stops.swipe .track{width:auto;transform:none!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sc-gutter);padding-inline:var(--sc-gutter);padding-bottom:6px;gap:14px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .stops.swipe .track::-webkit-scrollbar{display:none}
 .stops.swipe .stop{width:calc(100vw - 2*var(--sc-gutter) - 28px);scroll-snap-align:start;scroll-snap-stop:always;background:var(--sc-surface);border-radius:22px;padding:18px 18px 14px;box-shadow:0 0 0 1px var(--sc-hairline)}
@@ -161,7 +167,6 @@ button.station{padding:0;cursor:pointer;border:0}
   .stops__stage{height:auto;padding-block:80px}
   .track{flex-direction:column;width:auto;transform:none!important;padding-inline:var(--sc-gutter)}
   .stop{width:auto;margin-bottom:48px}
-  .stops__head{position:static;margin:0 var(--sc-gutter) 32px}
   .stop__draw{--d:1}
   .hero__stage{position:relative;height:100svh}
 }
@@ -193,8 +198,8 @@ button.station{padding:0;cursor:pointer;border:0}
   <!-- 3 · DISCOVERY (peak): pinned travel south, each campus draws itself -->
   <section class="stops" id="stops" data-sc-act="pin" data-sc-span="5.8">
     <div data-sc-stage class="stops__stage">
-      <p class="stops__head">מצפון לדרום · חמש תחנות</p>
       <div class="track" id="track"></div>
+      <button class="stops__next" id="stopsNext" type="button" aria-label="למסלול הבא"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </section>
 
@@ -216,8 +221,8 @@ button.station{padding:0;cursor:pointer;border:0}
 
 <script src="sky.js?v=26"></script>
 <script src="brand.js?v=26"></script>
-<script src="data.js?v=32"></script>
-<script src="main.js?v=32"></script>
+<script src="data.js?v=33"></script>
+<script src="main.js?v=33"></script>
 <script src="scrollcraft.js?v=26"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>

@@ -70,6 +70,9 @@ function goStop(i){
   const r=stopsSec.getBoundingClientRect(),top=scrollY+r.top
   scrollTo({top:top+stopFrac(i)*(r.height-innerHeight),behavior:'smooth'})}
 
+let curPos=0
+const nextBtn=$('#stopsNext')
+nextBtn.addEventListener('click',()=>goStop(Math.min(N-1,Math.floor(curPos+.01)+1)))
 let ticking=false
 function frame(){
   ticking=false
@@ -127,6 +130,7 @@ function frame(){
   if(reduce){const c=stops.findIndex(s=>s.getBoundingClientRect().bottom>vh*.5);pos=c<0?N-1:c}
   else if(swipe){const m=track.scrollWidth-track.clientWidth;pos=m>0?Math.abs(track.scrollLeft)/m*(N-1):0}
   else pos=sr.top>0?0:sp*(N-1)
+  curPos=pos;nextBtn.classList.toggle('off',swipe||pos>N-1.05)
   pagerBtns.forEach((b,i)=>b.setAttribute('aria-current',Math.round(pos)===i?'true':'false'))
   railSegs.forEach((g,i)=>{g.classList.toggle('inked',drawn[i]>.85);g.classList.toggle('here',Math.round(pos)===i)})
   dot.style.transform='translate3d('+(vw-(100+200*pos)/1000*vw).toFixed(1)+'px,0,0)'
