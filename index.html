@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DataCampus · לימודי דאטה סיינס ובינה מלאכותית</title>
-<meta name="description" content="שישה מסלולי עתודה ללימודי דאטה סיינס ובינה מלאכותית, מהטכניון ועד בן־גוריון: מה מייחד כל מסלול, וקישורים לאתר ולסילבוס.">
+<meta name="description" content="שבעה מסלולי עתודה ללימודי דאטה סיינס ובינה מלאכותית, מהטכניון ועד בן־גוריון: מה מייחד כל מסלול, וקישורים לאתר ולסילבוס.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F1720'/><path d='M5 22h4v-7h3v7h3V9h3v13h3v-5h3v5h3' fill='none' stroke='%23ECEEF0' stroke-width='2'/></svg>">
 <link rel="preload" href="rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="scrollcraft.css?v=26">
@@ -114,6 +114,13 @@ html.dragging{scroll-snap-type:none!important;scroll-behavior:auto!important}
 .stop__tag{display:inline-block;margin-top:var(--sc-5);padding:6px 14px;border-radius:40px;background:color-mix(in oklab,var(--c) 11%,var(--sc-surface));color:var(--sc-ink);font-size:.92rem;font-weight:600;box-shadow:0 0 0 1px color-mix(in oklab,var(--c) 38%,transparent)}
 .stop__links{display:flex;flex-direction:column;margin:var(--sc-5) 0 0;padding:0;list-style:none;border-top:1px solid var(--sc-hairline-strong);max-width:46ch}
 .stop__links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:10px 2px;border-bottom:1px solid var(--sc-hairline);color:var(--sc-ink);text-decoration:none;font-weight:500;line-height:1.35;transition:color .15s,opacity .15s}
+.trk{display:inline-flex;gap:4px;margin-top:var(--sc-4);padding:4px;border-radius:40px;background:var(--sc-surface);box-shadow:0 0 0 1px var(--sc-hairline-strong)}
+.trk button{min-height:36px;padding:6px 18px;border:0;border-radius:40px;background:none;color:var(--sc-ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:transform .14s var(--ease),background-color .18s var(--ease),color .18s var(--ease)}
+.trk button[aria-pressed=true]{background:var(--c);color:#fff}
+.trk button:active{transform:scale(.97)}
+.trk__p .stop__facts{margin-top:var(--sc-4)}
+.stops.swipe .trk{margin-top:12px}
+.stops.swipe .trk button{min-height:44px}
 .stop__courses{max-width:46ch;border-bottom:1px solid var(--sc-hairline)}
 .stop__courses summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:10px 2px;cursor:pointer;font-weight:600;color:var(--c)}
 .stop__courses summary::-webkit-details-marker{display:none}
@@ -252,8 +259,8 @@ button.station{padding:0;cursor:pointer;border:0}
 
 <script src="sky.js?v=63"></script>
 <script src="brand.js?v=61"></script>
-<script src="data.js?v=64"></script>
-<script src="main.js?v=61"></script>
+<script src="data.js?v=65"></script>
+<script src="main.js?v=62"></script>
 <script src="scrollcraft.js?v=26"></script>
 <script>ScrollCraft.mount(document.body)</script>
 </body>

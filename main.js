@@ -32,11 +32,14 @@ const stations=[...document.querySelectorAll('.station')]
 /* ---------- act 3: the stops ---------- */
 const courses=u=>!u.courses?'':'<details class="stop__courses"><summary>קורסי חובה לעתודאים<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="stop__cbody">'+u.courses.groups.map(g=>'<h4>'+g[0]+'</h4><ul>'+g[1].map(c=>'<li><span>'+c[0]+'</span>'+(c[1]?'<b>'+c[1]+'</b>':'')+'</li>').join('')+'</ul>').join('')+(u.courses.note?'<p class="cnote">'+u.courses.note+'</p>':'')+'</div></details>'
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 19 5 5m0 13V5h13"/></svg>'
+const body=u=>'<div class="stop__facts"><span class="f1">'+u.faculty+'</span>'+(u.degree?'<span class="f2">'+u.degree+'</span>':'')+''+(u.opts||[[u.type,u.years,u.deg]]).map(o=>'<span class="stop__tag">'+[o[0],o[1],o[2]?'<bdi dir="ltr">'+o[2]+'</bdi>':''].filter(Boolean).join(' · ')+'</span>').join('')+'</div>'+
+  (u.links&&u.links.length?'<ul class="stop__links">':'<ul class="stop__links" hidden>')+(u.links||[]).map(([t,h])=>'<li><a href="'+h+'" target="_blank" rel="noopener">'+t+arrow+'</a></li>').join('')+'</ul>'+courses(u)
+/* a campus with several reservist tracks shows one at a time behind a switch */
+const tracks=u=>!u.tracks?body(u):'<div class="trk" role="group" aria-label="מסלולים">'+u.tracks.map((t,i)=>'<button type="button" aria-pressed="'+!i+'" data-trk="'+i+'">'+t.label+'</button>').join('')+'</div>'+u.tracks.map((t,i)=>'<div class="trk__p"'+(i?' hidden':'')+'>'+body(t)+'</div>').join('')
 $('#track').innerHTML=ORDER.map(id=>{const u=byId[id],b=BRAND[id]
   return '<article class="stop" style="--c:'+b.draw+'" aria-label="'+u.name+'">'+
   '<div class="stop__left"><div class="stop__id"><div class="stop__logo"><img src="'+b.logo+'" alt="סמל '+u.name+'"></div><div><h3>'+u.name+'</h3></div></div>'+
-  '<div class="stop__facts"><span class="f1">'+u.faculty+'</span>'+(u.degree?'<span class="f2">'+u.degree+'</span>':'')+''+(u.opts||[[u.type,u.years,u.deg]]).map(o=>'<span class="stop__tag">'+[o[0],o[1],o[2]?'<bdi dir="ltr">'+o[2]+'</bdi>':''].filter(Boolean).join(' · ')+'</span>').join('')+'</div>'+
-  '<ul class="stop__links">'+u.links.map(([t,h])=>'<li><a href="'+h+'" target="_blank" rel="noopener">'+t+arrow+'</a></li>').join('')+'</ul>'+courses(u)+'</div>'+
+  tracks(u)+'</div>'+
   '<div class="stop__draw" aria-hidden="true">'+SKY[id]+'</div></article>'}).join('')
 $('#track').insertAdjacentHTML('beforebegin','<nav class="pager" aria-label="מעבר בין הקמפוסים">'+ORDER.map(id=>'<button data-go="'+id+'" style="--c:'+BRAND[id].draw+'" aria-label="'+byId[id].name+'"><span class="lg"><img src="'+BRAND[id].logo+'" alt=""></span><span class="nm">'+byId[id].short+'</span></button>').join('')+'</nav>')
 const pagerBtns=[...document.querySelectorAll('.pager button')]
@@ -45,6 +48,11 @@ const stops=[...document.querySelectorAll('.stop')],drawn=stops.map(()=>reduce?1
 stops.forEach((s,i)=>s.style.setProperty('--d',drawn[i]))
 
 document.querySelector('.home').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})})
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-trk]');if(!t)return
+  const s=t.closest('.stop')
+  s.querySelectorAll('[data-trk]').forEach(b=>b.setAttribute('aria-pressed',b===t))
+  s.querySelectorAll('.trk__p').forEach((p,i)=>{p.hidden=i!==+t.dataset.trk;p.querySelectorAll('details').forEach(x=>x.open=false)})})
 /* ---------- logos jump to their campus ---------- */
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-go],.rail__hit');if(!t)return
@@ -191,7 +199,7 @@ let drag=null,swallow=0
 /* a press on a link would otherwise start the browser's own link drag and cancel ours */
 stopsSec.addEventListener('dragstart',e=>e.preventDefault())
 stopsSec.addEventListener('pointerdown',e=>{
-  if(reduce||swipe||e.pointerType!=='mouse'||e.button!==0||e.target.closest('.stop__courses'))return
+  if(reduce||swipe||e.pointerType!=='mouse'||e.button!==0||e.target.closest('.stop__courses,.trk'))return
   drag={x:e.clientX,last:e.clientX,lt:e.timeStamp,v:0,moved:false}})
 addEventListener('pointermove',e=>{
   if(!drag)return
