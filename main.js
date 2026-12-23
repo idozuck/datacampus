@@ -35,7 +35,7 @@ const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const body=u=>'<div class="stop__facts"><span class="f1">'+u.faculty+'</span>'+(u.degree?'<span class="f2">'+u.degree+'</span>':'')+''+(u.opts||[[u.type,u.years,u.deg]]).map(o=>'<span class="stop__tag">'+[o[0],o[1],o[2]?'<bdi dir="ltr">'+o[2]+'</bdi>':''].filter(Boolean).join(' · ')+'</span>').join('')+'</div>'+
   (u.links&&u.links.length?'<ul class="stop__links">':'<ul class="stop__links" hidden>')+(u.links||[]).map(([t,h])=>'<li><a href="'+h+'" target="_blank" rel="noopener">'+t+arrow+'</a></li>').join('')+'</ul>'+courses(u)
 /* a campus with several reservist tracks shows one at a time behind a switch */
-const tracks=u=>!u.tracks?body(u):'<div class="trk" role="group" aria-label="מסלולים">'+u.tracks.map((t,i)=>'<button type="button" aria-pressed="'+!i+'" data-trk="'+i+'">'+t.label+'</button>').join('')+'</div>'+u.tracks.map((t,i)=>'<div class="trk__p"'+(i?' hidden':'')+'>'+body(t)+'</div>').join('')
+const tracks=u=>!u.tracks?body(u):'<p class="trk__h">שימו לב: כאן <b>'+u.tracks.length+' מסלולים שונים</b></p><div class="trk" role="group" aria-label="מסלולים">'+u.tracks.map((t,i)=>'<button type="button" aria-pressed="'+!i+'" data-trk="'+i+'"><small>מסלול '+'אבגד'[i]+'׳</small><b>'+t.label+'</b><span>'+t.degree+'</span></button>').join('')+'</div>'+u.tracks.map((t,i)=>'<div class="trk__p"'+(i?' hidden':'')+'>'+body(t)+'</div>').join('')
 $('#track').innerHTML=ORDER.map(id=>{const u=byId[id],b=BRAND[id]
   return '<article class="stop" style="--c:'+b.draw+'" aria-label="'+u.name+'">'+
   '<div class="stop__left"><div class="stop__id"><div class="stop__logo"><img src="'+b.logo+'" alt="סמל '+u.name+'"></div><div><h3>'+u.name+'</h3></div></div>'+
